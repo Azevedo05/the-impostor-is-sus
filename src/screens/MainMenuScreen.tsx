@@ -2,12 +2,12 @@ import React from 'react';
 import {
   View,
   StyleSheet,
-  SafeAreaView,
   StatusBar,
   TouchableOpacity,
   Platform,
   ScrollView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { BookOpen, Settings } from 'lucide-react-native';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';

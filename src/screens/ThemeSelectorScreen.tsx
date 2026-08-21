@@ -3,11 +3,11 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   StatusBar,
   ScrollView,
   Platform,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Dices } from 'lucide-react-native';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';

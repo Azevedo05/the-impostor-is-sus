@@ -4,12 +4,12 @@ import {
   Text,
   StyleSheet,
   Modal,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Platform,
   StatusBar,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Globe, Vibrate, Info } from 'lucide-react-native';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';

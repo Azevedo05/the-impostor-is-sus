@@ -14,12 +14,18 @@ import { ResultsScreen } from './src/screens/ResultsScreen';
 import { HowToPlayModal } from './src/screens/HowToPlayModal';
 import { SettingsModal } from './src/screens/SettingsModal';
 
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
 export default function App() {
   const { currentScreen } = useGameStore();
   const [isSplashDone, setIsSplashDone] = useState(false);
 
   if (!isSplashDone) {
-    return <SplashScreen onFinish={() => setIsSplashDone(true)} />;
+    return (
+      <SafeAreaProvider>
+        <SplashScreen onFinish={() => setIsSplashDone(true)} />
+      </SafeAreaProvider>
+    );
   }
 
   const renderScreen = () => {
@@ -44,11 +50,13 @@ export default function App() {
   };
 
   return (
-    <GestureHandlerRootView style={styles.appContainer}>
-      {renderScreen()}
-      <HowToPlayModal />
-      <SettingsModal />
-    </GestureHandlerRootView>
+    <SafeAreaProvider>
+      <GestureHandlerRootView style={styles.appContainer}>
+        {renderScreen()}
+        <HowToPlayModal />
+        <SettingsModal />
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
   );
 }
 
