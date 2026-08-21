@@ -114,11 +114,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     height: 135,
     marginVertical: 4,
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.12,
-    shadowRadius: 1,
-    elevation: 2,
     position: 'relative',
   },
   cardUnselected: {
@@ -126,9 +121,6 @@ const styles = StyleSheet.create({
   },
   cardSelected: {
     opacity: 1,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    elevation: 3,
   },
   checkBadge: {
     position: 'absolute',

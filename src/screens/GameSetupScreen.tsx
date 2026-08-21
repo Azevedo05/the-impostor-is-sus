@@ -7,6 +7,7 @@ import {
   TextInput,
   TouchableOpacity,
   Platform,
+  Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -25,8 +26,10 @@ import { t } from '../i18n';
 import { HeaderBar } from '../components/common/HeaderBar';
 import { BouncyButton } from '../components/common/BouncyButton';
 import { CustomSwitch } from '../components/common/CustomSwitch';
-import { DraggablePlayerList } from '../components/game/DraggablePlayerList';
+import { PlayerList } from '../components/game/PlayerList';
 import { TimerOption } from '../types/game';
+
+const { width } = Dimensions.get('window');
 
 export const GameSetupScreen: React.FC = () => {
   const {
@@ -48,16 +51,6 @@ export const GameSetupScreen: React.FC = () => {
   const inputRefs = useRef<{ [id: string]: TextInput | null }>({});
 
   const maxImposters = Math.max(1, Math.floor(players.length / 2));
-
-  const handleAddPlayer = () => {
-    const newId = addPlayer('');
-    // Auto-focus and highlight the new player input immediately
-    setTimeout(() => {
-      if (newId && inputRefs.current[newId]) {
-        inputRefs.current[newId]?.focus();
-      }
-    }, 60);
-  };
 
   const handleImposterIncrement = () => {
     if (settings.imposterCount < maxImposters) {
@@ -84,25 +77,51 @@ export const GameSetupScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Reorderable / Draggable Player List */}
-        <DraggablePlayerList
+        {/* Simple Player List */}
+        <PlayerList
           players={players}
           onUpdateName={updatePlayerName}
           onRemovePlayer={removePlayer}
-          onSetPlayers={setPlayers}
           inputRefs={inputRefs}
           placeholderText={t(language, 'playerPlaceholder')}
         />
 
-        {/* Add Player Button */}
-        <BouncyButton
-          title={t(language, 'addPlayer')}
-          bgColor={COLORS.secondaryTeal}
-          textColor={COLORS.textDark}
-          icon={<Plus size={22} color={COLORS.textDark} strokeWidth={3} />}
-          onPress={handleAddPlayer}
-          style={{ marginVertical: 6 }}
-        />
+        {/* Add and Reorder Player Buttons */}
+        <View style={styles.actionButtonsRow}>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            style={styles.actionButton}
+            onPress={() => setScreen('REORDER_PLAYERS')}
+          >
+            <View style={styles.actionButtonInner}>
+              <Text style={styles.actionButtonText}>
+                {language === 'pt-PT' ? 'Reordenar' : 'Reorder'}
+              </Text>
+            </View>
+          </TouchableOpacity>
+
+          <View style={{ width: 12 }} />
+
+          <TouchableOpacity
+            activeOpacity={0.7}
+            style={[styles.actionButton, styles.actionButtonPrimary]}
+            onPress={() => {
+              const newId = addPlayer('');
+              setTimeout(() => {
+                if (newId && inputRefs.current[newId]) {
+                  inputRefs.current[newId]?.focus();
+                }
+              }, 60);
+            }}
+          >
+            <View style={styles.actionButtonInner}>
+              <Plus size={20} color="#FFFFFF" strokeWidth={3} />
+              <Text style={[styles.actionButtonText, { color: '#FFFFFF', marginLeft: 4 }]}>
+                {t(language, 'addPlayer')}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        </View>
 
         {/* Clean & Balanced Imposter Configuration Card */}
         <View style={styles.imposterCard}>
@@ -307,6 +326,33 @@ const styles = StyleSheet.create({
   playerList: {
     marginBottom: 4,
   },
+  actionButtonsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginVertical: 12,
+  },
+  actionButton: {
+    flex: 1,
+    height: 52,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 2.6,
+    borderColor: COLORS.darkBorder,
+  },
+  actionButtonPrimary: {
+    backgroundColor: COLORS.secondaryTeal,
+  },
+  actionButtonInner: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  actionButtonText: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: COLORS.textDark,
+  },
   imposterCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 22,
@@ -315,11 +361,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     marginVertical: 6,
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.08,
-    shadowRadius: 1,
-    elevation: 2,
   },
   imposterHeaderRow: {
     flexDirection: 'row',
@@ -421,11 +462,6 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 16,
     marginVertical: 6,
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.08,
-    shadowRadius: 1,
-    elevation: 2,
   },
   settingItemRow: {
     flexDirection: 'row',
@@ -485,11 +521,6 @@ const styles = StyleSheet.create({
   },
   timerPillBtnActive: {
     backgroundColor: COLORS.accentYellow,
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 2.5 },
-    shadowOpacity: 0.12,
-    shadowRadius: 1,
-    elevation: 2,
   },
   timerPillText: {
     fontSize: 15,

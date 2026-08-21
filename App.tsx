@@ -1,34 +1,24 @@
 import 'react-native-gesture-handler';
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, StatusBar } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useGameStore } from './src/store/useGameStore';
-import { SplashScreen } from './src/screens/SplashScreen';
 import { MainMenuScreen } from './src/screens/MainMenuScreen';
 import { GameSetupScreen } from './src/screens/GameSetupScreen';
+import { ReorderPlayersScreen } from './src/screens/ReorderPlayersScreen';
 import { ThemeSelectorScreen } from './src/screens/ThemeSelectorScreen';
 import { PassAndPlayScreen } from './src/screens/PassAndPlayScreen';
 import { DiscussionTimerScreen } from './src/screens/DiscussionTimerScreen';
 import { VotingScreen } from './src/screens/VotingScreen';
 import { ResultsScreen } from './src/screens/ResultsScreen';
-import { HowToPlayModal } from './src/screens/HowToPlayModal';
-import { SettingsModal } from './src/screens/SettingsModal';
+import { SettingsScreen } from './src/screens/SettingsScreen';
+import { HowToPlayScreen } from './src/screens/HowToPlayScreen';
 import { ScreenTransition } from './src/components/common/ScreenTransition';
 import { COLORS } from './src/constants/colors';
 
 export default function App() {
   const { currentScreen } = useGameStore();
-  const [isSplashDone, setIsSplashDone] = useState(false);
-
-  if (!isSplashDone) {
-    return (
-      <SafeAreaProvider>
-        <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-        <SplashScreen onFinish={() => setIsSplashDone(true)} />
-      </SafeAreaProvider>
-    );
-  }
 
   const renderScreen = () => {
     switch (currentScreen) {
@@ -36,6 +26,8 @@ export default function App() {
         return <MainMenuScreen />;
       case 'GAME_SETUP':
         return <GameSetupScreen />;
+      case 'REORDER_PLAYERS':
+        return <ReorderPlayersScreen />;
       case 'THEME_SELECTOR':
         return <ThemeSelectorScreen />;
       case 'PASS_AND_PLAY':
@@ -46,6 +38,10 @@ export default function App() {
         return <VotingScreen />;
       case 'RESULTS':
         return <ResultsScreen />;
+      case 'SETTINGS':
+        return <SettingsScreen />;
+      case 'HOW_TO_PLAY':
+        return <HowToPlayScreen />;
       default:
         return <MainMenuScreen />;
     }
@@ -58,8 +54,6 @@ export default function App() {
         <ScreenTransition screenKey={currentScreen}>
           {renderScreen()}
         </ScreenTransition>
-        <HowToPlayModal />
-        <SettingsModal />
       </GestureHandlerRootView>
     </SafeAreaProvider>
   );

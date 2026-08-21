@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   StyleSheet,
   TouchableOpacity,
   Platform,
   ScrollView,
+  Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BookOpen, Settings } from 'lucide-react-native';
@@ -12,7 +13,10 @@ import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';
 import { t } from '../i18n';
 import { BouncyButton } from '../components/common/BouncyButton';
-import { GameLogo } from '../components/common/GameLogo';
+import { AnimatedGameLogo } from '../components/common/AnimatedGameLogo';
+
+// Module-level flag so intro only plays once per app session (on cold start)
+let sessionIntroPlayed = false;
 
 export const MainMenuScreen: React.FC = () => {
   const {
@@ -20,6 +24,48 @@ export const MainMenuScreen: React.FC = () => {
     setScreen,
     setActiveModal,
   } = useGameStore();
+
+  const [introFinished, setIntroFinished] = useState(sessionIntroPlayed);
+
+  // Animated values for UI controls entrance
+  const controlsOpacity = useRef(new Animated.Value(sessionIntroPlayed ? 1 : 0)).current;
+  const controlsScale = useRef(new Animated.Value(sessionIntroPlayed ? 1 : 0.85)).current;
+  const topBarY = useRef(new Animated.Value(sessionIntroPlayed ? 0 : -20)).current;
+  const bottomBtnY = useRef(new Animated.Value(sessionIntroPlayed ? 0 : 25)).current;
+
+  const handleLogoAnimationComplete = () => {
+    if (!sessionIntroPlayed) {
+      sessionIntroPlayed = true;
+      setIntroFinished(true);
+
+      // Delightful spring entrance for top bar and hero button
+      Animated.parallel([
+        Animated.timing(controlsOpacity, {
+          toValue: 1,
+          duration: 250,
+          useNativeDriver: true,
+        }),
+        Animated.spring(controlsScale, {
+          toValue: 1,
+          friction: 5,
+          tension: 65,
+          useNativeDriver: true,
+        }),
+        Animated.spring(topBarY, {
+          toValue: 0,
+          friction: 5,
+          tension: 60,
+          useNativeDriver: true,
+        }),
+        Animated.spring(bottomBtnY, {
+          toValue: 0,
+          friction: 5,
+          tension: 60,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -29,10 +75,19 @@ export const MainMenuScreen: React.FC = () => {
         bounces={false}
       >
         {/* Top Bar with How to Play (Left) and Settings (Right) */}
-        <View style={styles.topBar}>
+        <Animated.View
+          style={[
+            styles.topBar,
+            {
+              opacity: controlsOpacity,
+              transform: [{ translateY: topBarY }, { scale: controlsScale }],
+            },
+          ]}
+          pointerEvents={introFinished ? 'auto' : 'none'}
+        >
           <TouchableOpacity
             activeOpacity={0.75}
-            onPress={() => setActiveModal('HOW_TO_PLAY')}
+            onPress={() => setScreen('HOW_TO_PLAY')}
             style={styles.circleIconBtn}
             accessibilityLabel={t(language, 'howToPlay')}
           >
@@ -41,21 +96,33 @@ export const MainMenuScreen: React.FC = () => {
 
           <TouchableOpacity
             activeOpacity={0.75}
-            onPress={() => setActiveModal('SETTINGS')}
+            onPress={() => setScreen('SETTINGS')}
             style={styles.circleIconBtn}
             accessibilityLabel={t(language, 'settings')}
           >
             <Settings size={24} color={COLORS.textDark} strokeWidth={2.6} />
           </TouchableOpacity>
-        </View>
+        </Animated.View>
 
-        {/* Center Vector Comic Title Logo - Zero Clipping on Any Screen */}
+        {/* Center Animated Comic Title Logo */}
         <View style={styles.logoWrapper}>
-          <GameLogo width={330} height={265} />
+          <AnimatedGameLogo
+            playIntro={!introFinished}
+            onAnimationComplete={handleLogoAnimationComplete}
+          />
         </View>
 
         {/* Hero Play Button */}
-        <View style={styles.buttonGroup}>
+        <Animated.View
+          style={[
+            styles.buttonGroup,
+            {
+              opacity: controlsOpacity,
+              transform: [{ translateY: bottomBtnY }, { scale: controlsScale }],
+            },
+          ]}
+          pointerEvents={introFinished ? 'auto' : 'none'}
+        >
           <BouncyButton
             title={t(language, 'play')}
             size="large"
@@ -63,7 +130,7 @@ export const MainMenuScreen: React.FC = () => {
             textColor="#FFFFFF"
             onPress={() => setScreen('GAME_SETUP')}
           />
-        </View>
+        </Animated.View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -86,6 +153,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 8,
     paddingBottom: 6,
+    minHeight: 46,
   },
   circleIconBtn: {
     width: 46,
@@ -96,11 +164,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS.darkBorder,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.12,
-    shadowRadius: 1,
-    elevation: 3,
   },
   logoWrapper: {
     alignItems: 'center',
@@ -111,5 +174,6 @@ const styles = StyleSheet.create({
   buttonGroup: {
     width: '100%',
     paddingBottom: 10,
+    minHeight: 64,
   },
 });

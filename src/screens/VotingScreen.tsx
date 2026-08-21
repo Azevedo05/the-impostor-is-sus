@@ -170,11 +170,6 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 18,
     marginVertical: 6,
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 1,
-    elevation: 2,
   },
   playerCardSelected: {
     backgroundColor: COLORS.accentYellowLight,

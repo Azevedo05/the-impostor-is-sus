@@ -7,7 +7,10 @@ export type GameScreen =
   | 'PASS_AND_PLAY'
   | 'DISCUSSION_TIMER'
   | 'VOTING'
-  | 'RESULTS';
+  | 'RESULTS'
+  | 'SETTINGS'
+  | 'HOW_TO_PLAY'
+  | 'REORDER_PLAYERS';
 
 export type PlayerRole = 'CIVILIAN' | 'IMPOSTER' | 'UNDERCOVER';
 

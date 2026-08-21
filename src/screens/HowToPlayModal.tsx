@@ -6,13 +6,19 @@ import {
   Modal,
   ScrollView,
   Platform,
+  TouchableWithoutFeedback,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated, {
+  FadeIn,
+  FadeOut,
+  SlideInDown,
+  SlideOutDown,
+  Easing,
+} from 'react-native-reanimated';
 import { Eye, MessageSquare, CheckSquare } from 'lucide-react-native';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';
 import { t } from '../i18n';
-import { HeaderBar } from '../components/common/HeaderBar';
 import { BouncyButton } from '../components/common/BouncyButton';
 
 export const HowToPlayModal: React.FC = () => {
@@ -20,146 +26,205 @@ export const HowToPlayModal: React.FC = () => {
 
   const isVisible = activeModal === 'HOW_TO_PLAY';
 
+  if (!isVisible) return null;
+
   return (
     <Modal
       visible={isVisible}
-      animationType="slide"
-      transparent={false}
+      animationType="none"
+      transparent={true}
+      statusBarTranslucent={true}
       onRequestClose={() => setActiveModal('NONE')}
     >
-      <SafeAreaView style={styles.safeArea}>
-        <HeaderBar
-          title={t(language, 'howToPlayTitle')}
-          onClose={() => setActiveModal('NONE')}
-        />
-
-        <ScrollView
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
+      <TouchableWithoutFeedback onPress={() => setActiveModal('NONE')}>
+        <Animated.View
+          entering={FadeIn.duration(260).easing(Easing.out(Easing.quad))}
+          exiting={FadeOut.duration(200).easing(Easing.in(Easing.quad))}
+          style={styles.backdrop}
         >
-          {/* Step 1 */}
-          <View style={styles.stepCard}>
-            <View style={styles.iconCircle}>
-              <Eye size={28} color={COLORS.textDark} strokeWidth={2.5} />
-            </View>
-            <View style={styles.stepContent}>
-              <Text style={styles.stepTitle}>
-                {t(language, 'rulesStep1Title')}
-              </Text>
-              <Text style={styles.stepDesc}>
-                {t(language, 'rulesStep1Desc')}
-              </Text>
-            </View>
-          </View>
-
-          {/* Step 2 */}
-          <View style={styles.stepCard}>
-            <View
-              style={[
-                styles.iconCircle,
-                { backgroundColor: COLORS.accentYellow },
-              ]}
+          <TouchableWithoutFeedback onPress={(e) => e.stopPropagation()}>
+            <Animated.View
+              entering={SlideInDown.duration(280).easing(Easing.out(Easing.cubic))}
+              exiting={SlideOutDown.duration(220).easing(Easing.in(Easing.cubic))}
+              style={styles.sheetContainer}
             >
-              <MessageSquare size={28} color={COLORS.textDark} strokeWidth={2.5} />
-            </View>
-            <View style={styles.stepContent}>
-              <Text style={styles.stepTitle}>
-                {t(language, 'rulesStep2Title')}
-              </Text>
-              <Text style={styles.stepDesc}>
-                {t(language, 'rulesStep2Desc')}
-              </Text>
-            </View>
-          </View>
+              {/* Comic Drag Handle Pill */}
+              <View style={styles.dragPill} />
 
-          {/* Step 3 */}
-          <View style={styles.stepCard}>
-            <View
-              style={[
-                styles.iconCircle,
-                { backgroundColor: '#FF8A80' },
-              ]}
-            >
-              <CheckSquare size={28} color={COLORS.textDark} strokeWidth={2.5} />
-            </View>
-            <View style={styles.stepContent}>
-              <Text style={styles.stepTitle}>
-                {t(language, 'rulesStep3Title')}
-              </Text>
-              <Text style={styles.stepDesc}>
-                {t(language, 'rulesStep3Desc')}
-              </Text>
-            </View>
-          </View>
+              {/* Clean Sheet Title - No separator line, no top X icon */}
+              <View style={styles.sheetHeader}>
+                <Text style={styles.sheetTitle}>{t(language, 'howToPlayTitle')}</Text>
+              </View>
 
-          {/* Close Button */}
-          <View style={styles.bottomBtn}>
-            <BouncyButton
-              title={t(language, 'close')}
-              size="large"
-              bgColor={COLORS.secondaryTeal}
-              textColor={COLORS.textDark}
-              onPress={() => setActiveModal('NONE')}
-            />
-          </View>
-        </ScrollView>
-      </SafeAreaView>
+              {/* Scrollable Rules Content */}
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                bounces={false}
+                contentContainerStyle={styles.scrollBody}
+              >
+                {/* Step 1 */}
+                <View style={styles.stepCard}>
+                  <View style={styles.iconCircle}>
+                    <Eye size={24} color={COLORS.textDark} strokeWidth={2.6} />
+                  </View>
+                  <View style={styles.stepContent}>
+                    <Text style={styles.stepTitle}>
+                      {t(language, 'rulesStep1Title')}
+                    </Text>
+                    <Text style={styles.stepDesc}>
+                      {t(language, 'rulesStep1Desc')}
+                    </Text>
+                  </View>
+                </View>
+
+                {/* Step 2 */}
+                <View style={styles.stepCard}>
+                  <View
+                    style={[
+                      styles.iconCircle,
+                      { backgroundColor: COLORS.accentYellow },
+                    ]}
+                  >
+                    <MessageSquare size={24} color={COLORS.textDark} strokeWidth={2.6} />
+                  </View>
+                  <View style={styles.stepContent}>
+                    <Text style={styles.stepTitle}>
+                      {t(language, 'rulesStep2Title')}
+                    </Text>
+                    <Text style={styles.stepDesc}>
+                      {t(language, 'rulesStep2Desc')}
+                    </Text>
+                  </View>
+                </View>
+
+                {/* Step 3 */}
+                <View style={styles.stepCard}>
+                  <View
+                    style={[
+                      styles.iconCircle,
+                      { backgroundColor: '#FF8A80' },
+                    ]}
+                  >
+                    <CheckSquare size={24} color={COLORS.textDark} strokeWidth={2.6} />
+                  </View>
+                  <View style={styles.stepContent}>
+                    <Text style={styles.stepTitle}>
+                      {t(language, 'rulesStep3Title')}
+                    </Text>
+                    <Text style={styles.stepDesc}>
+                      {t(language, 'rulesStep3Desc')}
+                    </Text>
+                  </View>
+                </View>
+              </ScrollView>
+
+              {/* Bottom Action: Fechar snug at bottom */}
+              <View style={styles.bottomAction}>
+                <BouncyButton
+                  title={t(language, 'close')}
+                  size="large"
+                  bgColor={COLORS.secondaryTeal}
+                  textColor={COLORS.textDark}
+                  onPress={() => setActiveModal('NONE')}
+                />
+              </View>
+            </Animated.View>
+          </TouchableWithoutFeedback>
+        </Animated.View>
+      </TouchableWithoutFeedback>
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  safeArea: {
+  backdrop: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    justifyContent: 'flex-end',
   },
-  scrollContent: {
+  sheetContainer: {
+    backgroundColor: COLORS.background,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    borderWidth: 3.2,
+    borderBottomWidth: 0,
+    borderColor: COLORS.darkBorder,
     paddingHorizontal: 20,
-    paddingVertical: 6,
-    paddingBottom: Platform.OS === 'android' ? 28 : 20,
+    paddingTop: 10,
+    paddingBottom: Platform.OS === 'android' ? 24 : 32,
+    maxHeight: '90%',
+    shadowColor: COLORS.shadowDark,
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.18,
+    shadowRadius: 4,
+    elevation: 10,
+  },
+  dragPill: {
+    width: 44,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: '#D6D3C8',
+    alignSelf: 'center',
+    marginBottom: 10,
+  },
+  sheetHeader: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingBottom: 6,
+    marginBottom: 4,
+  },
+  sheetTitle: {
+    fontSize: 22,
+    fontWeight: '900',
+    color: COLORS.textDark,
+    letterSpacing: -0.3,
+    textAlign: 'center',
+  },
+  scrollBody: {
+    paddingVertical: 2,
   },
   stepCard: {
     flexDirection: 'row',
     backgroundColor: '#FFFFFF',
-    borderRadius: 22,
-    borderWidth: 3,
+    borderRadius: 20,
+    borderWidth: 2.6,
     borderColor: COLORS.darkBorder,
-    padding: 16,
-    marginVertical: 6,
+    padding: 14,
+    marginVertical: 5,
     alignItems: 'center',
     shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
     shadowRadius: 1,
     elevation: 2,
   },
   iconCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: COLORS.secondaryTeal,
-    borderWidth: 2.5,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: COLORS.secondaryTealLight,
+    borderWidth: 2.2,
     borderColor: COLORS.darkBorder,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
+    marginRight: 12,
   },
   stepContent: {
     flex: 1,
   },
   stepTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '900',
     color: COLORS.textDark,
-    marginBottom: 4,
+    marginBottom: 3,
   },
   stepDesc: {
-    fontSize: 14,
+    fontSize: 13.5,
     fontWeight: '700',
     color: COLORS.textMuted,
-    lineHeight: 19,
+    lineHeight: 18,
   },
-  bottomBtn: {
-    marginTop: 16,
+  bottomAction: {
+    marginTop: 10,
   },
 });

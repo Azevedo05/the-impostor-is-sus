@@ -1,6 +1,5 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, Easing } from 'react-native-reanimated';
+import React, { useEffect, useRef } from 'react';
+import { StyleSheet, View, Animated, Easing } from 'react-native';
 import { COLORS } from '../../constants/colors';
 
 interface ScreenTransitionProps {
@@ -11,21 +10,32 @@ interface ScreenTransitionProps {
 /**
  * Universal Default Screen Transition
  *
- * Runs a unified, smooth native FadeIn with quadratic ease-out on the UI thread
- * across all screen transitions with zero lag and hardware alpha compositing on Android.
+ * Uses React Native's core Animated with useNativeDriver: true.
+ * This guarantees the native view starts at opacity: 0 on Frame 0 before paint,
+ * permanently eliminating the Reanimated entering-animation 1-frame flash on Android.
  */
 export const ScreenTransition: React.FC<ScreenTransitionProps> = ({
   screenKey,
   children,
 }) => {
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    fadeAnim.setValue(0);
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 140,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: true,
+    }).start();
+  }, [screenKey]);
+
   return (
     <View style={styles.container}>
       <Animated.View
         key={screenKey}
-        entering={FadeIn.duration(130).easing(Easing.out(Easing.quad))}
-        style={styles.screen}
+        style={[styles.screen, { opacity: fadeAnim }]}
         needsOffscreenAlphaCompositing={true}
-        renderToHardwareTextureAndroid={true}
       >
         {children}
       </Animated.View>

@@ -185,11 +185,6 @@ const styles = StyleSheet.create({
     paddingVertical: 24,
     paddingHorizontal: 20,
     alignItems: 'center',
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 2,
-    elevation: 3,
     marginBottom: 14,
   },
   heroHeader: {
@@ -224,10 +219,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginVertical: 4,
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    elevation: 2,
   },
   speakerName: {
     fontSize: 32,
@@ -246,10 +237,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS.darkBorder,
     paddingVertical: 12,
     paddingHorizontal: 16,
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.1,
-    elevation: 2,
   },
   timerLeft: {
     flexDirection: 'row',
