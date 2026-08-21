@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { COLORS } from '../../constants/colors';
+import { triggerPrimaryButtonHaptic } from '../../utils/haptics';
 
 interface BouncyButtonProps {
   title: string;
@@ -41,6 +42,12 @@ export const BouncyButton: React.FC<BouncyButtonProps> = ({
   const paddingV = size === 'large' ? 18 : size === 'small' ? 10 : 14;
   const fontSize = size === 'large' ? 24 : size === 'small' ? 15 : 18;
 
+  const handlePress = () => {
+    if (disabled) return;
+    triggerPrimaryButtonHaptic();
+    onPress();
+  };
+
   return (
     <View style={[styles.container, style]}>
       {/* 3D Offset Shadow Block */}
@@ -63,7 +70,7 @@ export const BouncyButton: React.FC<BouncyButtonProps> = ({
         activeOpacity={0.9}
         onPressIn={() => setIsPressed(true)}
         onPressOut={() => setIsPressed(false)}
-        onPress={onPress}
+        onPress={handlePress}
         disabled={disabled}
         style={[
           styles.buttonSurface,

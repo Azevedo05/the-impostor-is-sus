@@ -5,9 +5,11 @@ import {
   StyleSheet,
   ScrollView,
   Platform,
+  TouchableOpacity,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Dices } from 'lucide-react-native';
+import { Dices, Plus, Trash2, Sparkles } from 'lucide-react-native';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';
 import { t } from '../i18n';
@@ -15,16 +17,22 @@ import { CATEGORIES_DATA } from '../data/categories';
 import { HeaderBar } from '../components/common/HeaderBar';
 import { BouncyButton } from '../components/common/BouncyButton';
 import { CategoryCard } from '../components/game/CategoryCard';
+import { CreateThemeModal } from '../components/game/CreateThemeModal';
 
 export const ThemeSelectorScreen: React.FC = () => {
   const {
     language,
     settings,
+    customCategories,
     setScreen,
     toggleCategory,
     selectAllCategories,
     startGameRoles,
+    setCreateThemeOpen,
+    deleteCustomCategory,
   } = useGameStore();
+
+  const allCategories = [...CATEGORIES_DATA, ...customCategories];
 
   const handleStartGame = () => {
     if (settings.selectedCategories.length === 0) {
@@ -37,8 +45,23 @@ export const ThemeSelectorScreen: React.FC = () => {
     }
   };
 
+  const handleDeleteCustom = (catId: string, catName: string) => {
+    Alert.alert(
+      t(language, 'deleteThemeConfirm'),
+      catName,
+      [
+        { text: t(language, 'cancel'), style: 'cancel' },
+        {
+          text: t(language, 'save'),
+          style: 'destructive',
+          onPress: () => deleteCustomCategory(catId),
+        },
+      ]
+    );
+  };
+
   const isAllSelected =
-    settings.selectedCategories.length === CATEGORIES_DATA.length;
+    settings.selectedCategories.length === allCategories.length;
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -57,29 +80,61 @@ export const ThemeSelectorScreen: React.FC = () => {
           {t(language, 'themeSubtitle')}
         </Text>
 
-        {/* Button 'Todos' with Dices icon */}
-        <BouncyButton
-          title={t(language, 'randomAll')}
-          size="normal"
-          bgColor={isAllSelected ? COLORS.accentYellow : COLORS.secondaryTeal}
-          textColor={COLORS.textDark}
-          icon={<Dices size={26} color={COLORS.textDark} strokeWidth={2.6} />}
-          onPress={selectAllCategories}
-          style={{ marginBottom: 10 }}
-        />
+        {/* Action Row: 'Todos' + '+ Criar Tema' */}
+        <View style={styles.topActionsRow}>
+          <View style={{ flex: 1 }}>
+            <BouncyButton
+              title={t(language, 'randomAll')}
+              size="normal"
+              bgColor={isAllSelected ? COLORS.accentYellow : COLORS.secondaryTeal}
+              textColor={COLORS.textDark}
+              icon={<Dices size={22} color={COLORS.textDark} strokeWidth={2.6} />}
+              onPress={selectAllCategories}
+            />
+          </View>
 
-        {/* 2-Column Grid of Categories (Unselected by default) */}
+          <View style={{ flex: 1 }}>
+            <BouncyButton
+              title={t(language, 'createThemeBtn')}
+              size="normal"
+              bgColor="#FFFFFF"
+              textColor={COLORS.textDark}
+              icon={<Plus size={22} color={COLORS.textDark} strokeWidth={2.8} />}
+              onPress={() => setCreateThemeOpen(true)}
+            />
+          </View>
+        </View>
+
+        {/* 2-Column Grid of Categories */}
         <View style={styles.gridContainer}>
-          {CATEGORIES_DATA.map((cat) => {
+          {allCategories.map((cat) => {
             const isSelected = settings.selectedCategories.includes(cat.id);
             return (
               <View key={cat.id} style={styles.gridItemWrapper}>
-                <CategoryCard
-                  category={cat}
-                  isSelected={isSelected}
-                  language={language}
-                  onPress={() => toggleCategory(cat.id)}
-                />
+                <View style={{ position: 'relative' }}>
+                  <CategoryCard
+                    category={cat}
+                    isSelected={isSelected}
+                    language={language}
+                    onPress={() => toggleCategory(cat.id)}
+                  />
+
+                  {/* Custom Theme Delete Badge */}
+                  {cat.isCustom && (
+                    <TouchableOpacity
+                      activeOpacity={0.7}
+                      onPress={() =>
+                        handleDeleteCustom(
+                          cat.id,
+                          language === 'pt-PT' ? cat.pt.name : cat.en.name
+                        )
+                      }
+                      style={styles.deleteCustomBtn}
+                    >
+                      <Trash2 size={13} color="#FFFFFF" strokeWidth={2.6} />
+                    </TouchableOpacity>
+                  )}
+                </View>
               </View>
             );
           })}
@@ -96,6 +151,9 @@ export const ThemeSelectorScreen: React.FC = () => {
           />
         </View>
       </ScrollView>
+
+      {/* Modal for Creating Custom Theme */}
+      <CreateThemeModal />
     </SafeAreaView>
   );
 };
@@ -117,6 +175,11 @@ const styles = StyleSheet.create({
     marginTop: 2,
     marginBottom: 10,
   },
+  topActionsRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 10,
+  },
   gridContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -126,6 +189,20 @@ const styles = StyleSheet.create({
   gridItemWrapper: {
     width: '50%',
     padding: 4,
+  },
+  deleteCustomBtn: {
+    position: 'absolute',
+    top: 6,
+    left: 6,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: COLORS.primaryRed,
+    borderWidth: 1.5,
+    borderColor: COLORS.darkBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 20,
   },
   startBtnWrapper: {
     marginTop: 14,

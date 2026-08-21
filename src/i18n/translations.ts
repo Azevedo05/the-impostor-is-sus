@@ -114,9 +114,45 @@ export const ptPT = {
   // Settings
   settingsTitle: "Definições",
   languageOption: "Idioma / Language",
+  hapticsOption: "Vibração Háptica",
+  hapticsSubtitle: "Feedback tátil nos botões principais e no fim do tempo",
   soundVibration: "Vibração & Sons",
   aboutApp: "Sobre a Aplicação",
-  version: "Versão 1.0.0"
+  version: "Versão 1.0.0",
+
+  // Scoreboard
+  scoreboardTitle: "Placar da Sessão",
+  scoreboardSubtitle: "Classificação e vitórias da noite",
+  totalGamesPlayed: "Partidas Jogadas",
+  imposterWinsLabel: "Vitórias como Impostor",
+  civilianWinsLabel: "Vitórias como Civil",
+  totalWinsLabel: "Total de Vitórias",
+  noScoresYet: "Ainda não foram jogadas partidas nesta sessão!",
+  resetScoreboardBtn: "Limpar Placar",
+  confirmResetScoreboard: "Tens a certeza que queres reiniciar o placar de pontuações?",
+
+  // Multi-round
+  roundLabel: "Ronda",
+  nextRoundBtn: "Próxima Ronda",
+  roundEliminatedSubtitle: "{name} foi eliminado!",
+  impostersRemaining: "Ainda resta 1 impostor em jogo!",
+  impostersRemainingPlural: "Ainda restam {count} impostores em jogo!",
+  roleCivilian: "Civil",
+  roleImposter: "Impostor",
+  roleUndercover: "Infiltrado",
+
+  // Custom Categories
+  customThemesTitle: "Criar Tema",
+  createThemeBtn: "Criar Tema",
+  customThemeBadge: "Criado por Ti",
+  themeNamePlaceholder: "Nome do Tema (ex: Amigos, Séries)",
+  wordsSectionTitle: "Palavras Secretas",
+  addWordBtn: "Adicionar Palavra",
+  wordPlaceholder: "Palavra Secreta",
+  cluePlaceholder: "Pista (Opcional)",
+  minWordsRequired: "Adiciona pelo menos 3 palavras para guardar o tema!",
+  fillThemeNameError: "Por favor insere o nome do tema!",
+  deleteThemeConfirm: "Tens a certeza que queres eliminar este tema?",
 };
 
 export const enUS = {
@@ -235,7 +271,43 @@ export const enUS = {
   // Settings
   settingsTitle: "Settings",
   languageOption: "Language",
+  hapticsOption: "Haptic Feedback",
+  hapticsSubtitle: "Tactile vibration on main buttons and timer finish",
   soundVibration: "Vibration & Sound",
   aboutApp: "About the App",
-  version: "Version 1.0.0"
+  version: "Version 1.0.0",
+
+  // Scoreboard
+  scoreboardTitle: "Session Scoreboard",
+  scoreboardSubtitle: "Tonight's player leaderboard and stats",
+  totalGamesPlayed: "Games Played",
+  imposterWinsLabel: "Wins as Imposter",
+  civilianWinsLabel: "Wins as Civilian",
+  totalWinsLabel: "Total Wins",
+  noScoresYet: "No games have been played yet in this session!",
+  resetScoreboardBtn: "Reset Scoreboard",
+  confirmResetScoreboard: "Are you sure you want to reset all player scores?",
+
+  // Multi-round
+  roundLabel: "Round",
+  nextRoundBtn: "Next Round",
+  roundEliminatedSubtitle: "{name} was eliminated!",
+  impostersRemaining: "1 imposter is still among us!",
+  impostersRemainingPlural: "{count} imposters are still among us!",
+  roleCivilian: "Civilian",
+  roleImposter: "Imposter",
+  roleUndercover: "Undercover",
+
+  // Custom Categories
+  customThemesTitle: "Create Theme",
+  createThemeBtn: "Create Theme",
+  customThemeBadge: "Custom",
+  themeNamePlaceholder: "Theme Name (e.g. Friends, Movies)",
+  wordsSectionTitle: "Secret Words",
+  addWordBtn: "Add Word",
+  wordPlaceholder: "Secret Word",
+  cluePlaceholder: "Clue (Optional)",
+  minWordsRequired: "Add at least 3 words to save this theme!",
+  fillThemeNameError: "Please enter a theme name!",
+  deleteThemeConfirm: "Are you sure you want to delete this custom theme?",
 };

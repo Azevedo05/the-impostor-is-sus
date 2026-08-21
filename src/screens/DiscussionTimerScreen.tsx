@@ -14,6 +14,7 @@ import { useGameStore } from '../store/useGameStore';
 import { t } from '../i18n';
 import { HeaderBar } from '../components/common/HeaderBar';
 import { BouncyButton } from '../components/common/BouncyButton';
+import { triggerTimerFinishedHaptic } from '../utils/haptics';
 
 export const DiscussionTimerScreen: React.FC = () => {
   const {
@@ -37,6 +38,8 @@ export const DiscussionTimerScreen: React.FC = () => {
       interval = setInterval(() => {
         tickTimer();
       }, 1000);
+    } else if (hasTimer && discussionTimeLeft === 0) {
+      triggerTimerFinishedHaptic();
     }
     return () => {
       if (interval) clearInterval(interval);

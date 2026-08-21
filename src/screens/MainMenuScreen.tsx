@@ -8,7 +8,7 @@ import {
   Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { BookOpen, Settings } from 'lucide-react-native';
+import { BookOpen, Settings, Trophy } from 'lucide-react-native';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';
 import { t } from '../i18n';
@@ -22,7 +22,7 @@ export const MainMenuScreen: React.FC = () => {
   const {
     language,
     setScreen,
-    setActiveModal,
+    setScoreboardOpen,
   } = useGameStore();
 
   const [introFinished, setIntroFinished] = useState(sessionIntroPlayed);
@@ -74,7 +74,7 @@ export const MainMenuScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
         bounces={false}
       >
-        {/* Top Bar with How to Play (Left) and Settings (Right) */}
+        {/* Top Bar with How to Play (Left), Trophy/Scoreboard (Center-Right), Settings (Right) */}
         <Animated.View
           style={[
             styles.topBar,
@@ -94,14 +94,25 @@ export const MainMenuScreen: React.FC = () => {
             <BookOpen size={24} color={COLORS.textDark} strokeWidth={2.6} />
           </TouchableOpacity>
 
-          <TouchableOpacity
-            activeOpacity={0.75}
-            onPress={() => setScreen('SETTINGS')}
-            style={styles.circleIconBtn}
-            accessibilityLabel={t(language, 'settings')}
-          >
-            <Settings size={24} color={COLORS.textDark} strokeWidth={2.6} />
-          </TouchableOpacity>
+          <View style={styles.topBarRightGroup}>
+            <TouchableOpacity
+              activeOpacity={0.75}
+              onPress={() => setScoreboardOpen(true)}
+              style={[styles.circleIconBtn, { backgroundColor: COLORS.accentYellow }]}
+              accessibilityLabel={t(language, 'scoreboardTitle')}
+            >
+              <Trophy size={24} color={COLORS.textDark} strokeWidth={2.6} />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              activeOpacity={0.75}
+              onPress={() => setScreen('SETTINGS')}
+              style={styles.circleIconBtn}
+              accessibilityLabel={t(language, 'settings')}
+            >
+              <Settings size={24} color={COLORS.textDark} strokeWidth={2.6} />
+            </TouchableOpacity>
+          </View>
         </Animated.View>
 
         {/* Center Animated Comic Title Logo */}
@@ -154,6 +165,11 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 6,
     minHeight: 46,
+  },
+  topBarRightGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
   },
   circleIconBtn: {
     width: 46,

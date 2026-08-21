@@ -8,14 +8,15 @@ import {
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Globe, Info } from 'lucide-react-native';
+import { Globe, Info, Smartphone } from 'lucide-react-native';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';
 import { t } from '../i18n';
 import { HeaderBar } from '../components/common/HeaderBar';
+import { CustomSwitch } from '../components/common/CustomSwitch';
 
 export const SettingsScreen: React.FC = () => {
-  const { language, setLanguage, setScreen } = useGameStore();
+  const { language, settings, setLanguage, toggleHaptics, setScreen } = useGameStore();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -75,6 +76,24 @@ export const SettingsScreen: React.FC = () => {
           </View>
         </View>
 
+        {/* Haptics & Vibration Setting Card */}
+        <View style={styles.card}>
+          <View style={styles.switchRow}>
+            <View style={styles.switchLabelGroup}>
+              <View style={styles.cardHeaderNoMargin}>
+                <Smartphone size={24} color={COLORS.secondaryTeal} strokeWidth={2.6} />
+                <Text style={styles.cardTitle}>{t(language, 'hapticsOption')}</Text>
+              </View>
+              <Text style={styles.cardSubtitle}>{t(language, 'hapticsSubtitle')}</Text>
+            </View>
+            <CustomSwitch
+              value={settings.hapticsEnabled}
+              onValueChange={toggleHaptics}
+              activeColor={COLORS.secondaryTeal}
+            />
+          </View>
+        </View>
+
         {/* About App Card */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
@@ -110,6 +129,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 12,
+  },
+  cardHeaderNoMargin: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  switchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  switchLabelGroup: {
+    flex: 1,
+    paddingRight: 14,
+  },
+  cardSubtitle: {
+    fontSize: 12.5,
+    fontWeight: '700',
+    color: COLORS.textMuted,
+    marginTop: 4,
+    marginLeft: 34,
+    lineHeight: 16,
   },
   cardTitle: {
     fontSize: 18,

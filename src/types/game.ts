@@ -31,8 +31,17 @@ export interface GameSettings {
   isManualImposters: boolean;
   cluesEnabled: boolean;
   undercoverEnabled: boolean;
+  hapticsEnabled: boolean;
   timerDuration: TimerOption;
   selectedCategories: string[]; // category IDs or 'all'
+}
+
+export interface PlayerScore {
+  name: string;
+  totalGames: number;
+  imposterWins: number;
+  civilianWins: number;
+  totalWins: number;
 }
 
 export interface WordItem {
@@ -53,6 +62,7 @@ export interface Category {
   id: string;
   color: string;
   iconName: string;
+  isCustom?: boolean;
   pt: {
     name: string;
   };

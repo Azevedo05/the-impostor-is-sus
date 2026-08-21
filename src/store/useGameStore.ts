@@ -1,17 +1,25 @@
 import { create } from 'zustand';
-import { GameScreen, GameSettings, Language, Player, WordItem } from '../types/game';
+import { GameScreen, GameSettings, Language, Player, WordItem, Category, PlayerScore } from '../types/game';
 import { CATEGORIES_DATA } from '../data/categories';
+import { triggerVictoryHaptic } from '../utils/haptics';
 
 interface GameState {
   // Navigation & Screen Flow
   currentScreen: GameScreen;
   activeModal: 'NONE' | 'HOW_TO_PLAY' | 'SETTINGS';
+  isScoreboardOpen: boolean;
+  isCreateThemeOpen: boolean;
   
   // Game Setup & Settings
   language: Language;
   players: Player[];
   settings: GameSettings;
+  customCategories: Category[];
   
+  // Scoreboard
+  playerScores: { [name: string]: PlayerScore };
+  totalGamesPlayed: number;
+
   // Active Match State
   selectedWordItem: WordItem | null;
   activeCategoryName: { pt: string; en: string } | null;
@@ -20,12 +28,16 @@ interface GameState {
   discussionTimeLeft: number; // in seconds
   isTimerRunning: boolean;
   eliminatedPlayerId: string | null;
+  currentRound: number;
+  roundOutcome: 'GAME_OVER' | 'NEXT_ROUND' | null;
   winner: 'CIVILIANS' | 'IMPOSTER' | null;
 
   // Actions
   setLanguage: (lang: Language) => void;
   setScreen: (screen: GameScreen) => void;
   setActiveModal: (modal: 'NONE' | 'HOW_TO_PLAY' | 'SETTINGS') => void;
+  setScoreboardOpen: (open: boolean) => void;
+  setCreateThemeOpen: (open: boolean) => void;
   addPlayer: (name?: string) => string;
   updatePlayerName: (id: string, name: string) => void;
   removePlayer: (id: string) => void;
@@ -38,10 +50,18 @@ interface GameState {
   setImposterCount: (count: number) => void;
   toggleClues: (val?: boolean) => void;
   toggleUndercover: (val?: boolean) => void;
+  toggleHaptics: (val?: boolean) => void;
   setTimerDuration: (dur: GameSettings['timerDuration']) => void;
   toggleCategory: (categoryId: string) => void;
   selectAllCategories: () => void;
   
+  // Custom Categories
+  addCustomCategory: (cat: Category) => void;
+  deleteCustomCategory: (id: string) => void;
+
+  // Scoreboard Actions
+  resetScoreboard: () => void;
+
   // Game Flow Actions
   startGameRoles: () => boolean;
   nextRevealPlayer: () => void;
@@ -49,6 +69,7 @@ interface GameState {
   tickTimer: () => void;
   toggleTimerRunning: () => void;
   votePlayer: (playerId: string) => void;
+  startNextRound: () => void;
   imposterGuessAttempt: (guessedCorrect: boolean) => void;
   restartGame: (keepSettings?: boolean) => void;
 }
@@ -56,8 +77,10 @@ interface GameState {
 export const useGameStore = create<GameState>((set, get) => ({
   currentScreen: 'MAIN_MENU',
   activeModal: 'NONE',
+  isScoreboardOpen: false,
+  isCreateThemeOpen: false,
   
-  // CRITICAL REQUIREMENT: Defaults to Portuguese (pt-PT) on initial launch
+  // Defaults to Portuguese (pt-PT)
   language: 'pt-PT',
   
   players: [
@@ -72,9 +95,14 @@ export const useGameStore = create<GameState>((set, get) => ({
     isManualImposters: false,
     cluesEnabled: true,
     undercoverEnabled: false,
+    hapticsEnabled: true,
     timerDuration: 'none',
     selectedCategories: [],
   },
+
+  customCategories: [],
+  playerScores: {},
+  totalGamesPlayed: 0,
 
   selectedWordItem: null,
   activeCategoryName: null,
@@ -83,6 +111,8 @@ export const useGameStore = create<GameState>((set, get) => ({
   discussionTimeLeft: 180,
   isTimerRunning: false,
   eliminatedPlayerId: null,
+  currentRound: 1,
+  roundOutcome: null,
   winner: null,
 
   setLanguage: (lang) => {
@@ -94,6 +124,8 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   setScreen: (screen) => set({ currentScreen: screen }),
   setActiveModal: (modal) => set({ activeModal: modal }),
+  setScoreboardOpen: (open) => set({ isScoreboardOpen: open }),
+  setCreateThemeOpen: (open) => set({ isCreateThemeOpen: open }),
 
   addPlayer: (name) => {
     const defaultPrefix = get().language === 'pt-PT' ? 'Jogador' : 'Player';
@@ -104,7 +136,6 @@ export const useGameStore = create<GameState>((set, get) => ({
       const maxImposters = Math.max(1, Math.floor(newPlayers.length / 2));
       let impCount = state.settings.imposterCount;
       if (!state.settings.isManualImposters) {
-        // Auto scale: 3-5 players: 1 imposter, 6-8: 2 imposters, 9+: 3 imposters (clamped to max)
         const autoCount = newPlayers.length >= 9 ? 3 : newPlayers.length >= 6 ? 2 : 1;
         impCount = Math.min(autoCount, maxImposters);
       } else {
@@ -126,7 +157,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   removePlayer: (id) => {
     set((state) => {
-      if (state.players.length <= 3) return state; // Minimum 3 players required
+      if (state.players.length <= 3) return state;
       const newPlayers = state.players.filter((p) => p.id !== id);
       const maxImposters = Math.max(1, Math.floor(newPlayers.length / 2));
       let impCount = state.settings.imposterCount;
@@ -224,6 +255,15 @@ export const useGameStore = create<GameState>((set, get) => ({
     }));
   },
 
+  toggleHaptics: (val) => {
+    set((state) => ({
+      settings: {
+        ...state.settings,
+        hapticsEnabled: val !== undefined ? val : !state.settings.hapticsEnabled
+      }
+    }));
+  },
+
   setTimerDuration: (dur) => {
     set((state) => ({
       settings: { ...state.settings, timerDuration: dur }
@@ -247,36 +287,64 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   selectAllCategories: () => {
     set((state) => {
-      const isAllSelected =
-        state.settings.selectedCategories.length === CATEGORIES_DATA.length;
+      const allAvailable = [...CATEGORIES_DATA, ...state.customCategories];
+      const isAllSelected = state.settings.selectedCategories.length === allAvailable.length;
       return {
         settings: {
           ...state.settings,
-          selectedCategories: isAllSelected ? [] : CATEGORIES_DATA.map((c) => c.id),
+          selectedCategories: isAllSelected ? [] : allAvailable.map((c) => c.id),
         },
       };
     });
   },
 
+  addCustomCategory: (cat) => {
+    set((state) => ({
+      customCategories: [...state.customCategories, cat],
+      settings: {
+        ...state.settings,
+        selectedCategories: [...state.settings.selectedCategories, cat.id]
+      }
+    }));
+  },
+
+  deleteCustomCategory: (id) => {
+    set((state) => ({
+      customCategories: state.customCategories.filter((c) => c.id !== id),
+      settings: {
+        ...state.settings,
+        selectedCategories: state.settings.selectedCategories.filter((cId) => cId !== id)
+      }
+    }));
+  },
+
+  resetScoreboard: () => {
+    set({
+      playerScores: {},
+      totalGamesPlayed: 0
+    });
+  },
+
   startGameRoles: () => {
-    const { players, settings } = get();
+    const { players, settings, customCategories } = get();
     if (players.length < 3) return false;
+
+    const allCategories = [...CATEGORIES_DATA, ...customCategories];
     if (settings.selectedCategories.length === 0) return false;
 
     // Pick random category from selected list
-    const activeCats = CATEGORIES_DATA.filter((c) =>
+    const activeCats = allCategories.filter((c) =>
       settings.selectedCategories.includes(c.id)
     );
     const chosenCat = activeCats.length > 0
       ? activeCats[Math.floor(Math.random() * activeCats.length)]
-      : CATEGORIES_DATA[0];
+      : allCategories[0];
 
     // Pick random word
     const randomWord = chosenCat.words[Math.floor(Math.random() * chosenCat.words.length)];
 
     // Randomize imposters
     const playerIndices = Array.from({ length: players.length }, (_, i) => i);
-    // Fisher-Yates shuffle
     for (let i = playerIndices.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [playerIndices[i], playerIndices[j]] = [playerIndices[j], playerIndices[i]];
@@ -337,6 +405,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       discussionTimeLeft: seconds,
       isTimerRunning: true,
       eliminatedPlayerId: null,
+      currentRound: 1,
+      roundOutcome: null,
       winner: null,
       currentScreen: 'PASS_AND_PLAY'
     });
@@ -369,14 +439,102 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   votePlayer: (playerId) => {
-    const { players } = get();
-    const votedPlayer = players.find((p) => p.id === playerId);
-    const isImposterCaught = votedPlayer?.role === 'IMPOSTER' || votedPlayer?.role === 'UNDERCOVER';
+    const { players, playerScores, totalGamesPlayed } = get();
+    
+    // Mark the voted player as eliminated
+    const updatedPlayers = players.map((p) =>
+      p.id === playerId ? { ...p, isEliminated: true } : p
+    );
+
+    // Compute remaining alive players
+    const alivePlayers = updatedPlayers.filter((p) => !p.isEliminated);
+    const aliveImposters = alivePlayers.filter(
+      (p) => p.role === 'IMPOSTER' || p.role === 'UNDERCOVER'
+    );
+    const aliveCivilians = alivePlayers.filter((p) => p.role === 'CIVILIAN');
+
+    let winner: 'CIVILIANS' | 'IMPOSTER' | null = null;
+    let roundOutcome: 'GAME_OVER' | 'NEXT_ROUND' = 'NEXT_ROUND';
+
+    if (aliveImposters.length === 0) {
+      // All imposters eliminated -> Civilians Win!
+      winner = 'CIVILIANS';
+      roundOutcome = 'GAME_OVER';
+      triggerVictoryHaptic();
+    } else if (aliveImposters.length >= aliveCivilians.length) {
+      // Imposters have equaled or outnumbered civilians -> Imposters Win!
+      winner = 'IMPOSTER';
+      roundOutcome = 'GAME_OVER';
+      triggerVictoryHaptic();
+    } else {
+      // Game continues to next round
+      winner = null;
+      roundOutcome = 'NEXT_ROUND';
+    }
+
+    // Update scoreboard if game is over
+    let updatedScores = { ...playerScores };
+    let newTotalGames = totalGamesPlayed;
+
+    if (roundOutcome === 'GAME_OVER' && winner) {
+      newTotalGames += 1;
+      updatedPlayers.forEach((p) => {
+        const key = p.name.trim();
+        const prev = updatedScores[key] || {
+          name: key,
+          totalGames: 0,
+          imposterWins: 0,
+          civilianWins: 0,
+          totalWins: 0,
+        };
+
+        const isImposterTeam = p.role === 'IMPOSTER' || p.role === 'UNDERCOVER';
+        const wonGame = (winner === 'IMPOSTER' && isImposterTeam) || (winner === 'CIVILIANS' && !isImposterTeam);
+
+        updatedScores[key] = {
+          name: key,
+          totalGames: prev.totalGames + 1,
+          imposterWins: isImposterTeam && wonGame ? prev.imposterWins + 1 : prev.imposterWins,
+          civilianWins: !isImposterTeam && wonGame ? prev.civilianWins + 1 : prev.civilianWins,
+          totalWins: wonGame ? prev.totalWins + 1 : prev.totalWins,
+        };
+      });
+    }
 
     set({
+      players: updatedPlayers,
       eliminatedPlayerId: playerId,
-      winner: isImposterCaught ? 'CIVILIANS' : 'IMPOSTER',
-      currentScreen: 'RESULTS'
+      winner,
+      roundOutcome,
+      playerScores: updatedScores,
+      totalGamesPlayed: newTotalGames,
+      currentScreen: 'RESULTS',
+    });
+  },
+
+  startNextRound: () => {
+    const { players, settings, currentRound } = get();
+    const alivePlayers = players.filter((p) => !p.isEliminated);
+
+    // Pick new random speaker among living players
+    const randomSpeaker = alivePlayers.length > 0
+      ? alivePlayers[Math.floor(Math.random() * alivePlayers.length)].id
+      : players[0].id;
+
+    let seconds = 180;
+    if (settings.timerDuration === '1min') seconds = 60;
+    else if (settings.timerDuration === '3min') seconds = 180;
+    else if (settings.timerDuration === '5min') seconds = 300;
+    else if (settings.timerDuration === 'none') seconds = 999999;
+
+    set({
+      currentRound: currentRound + 1,
+      firstSpeakerId: randomSpeaker,
+      discussionTimeLeft: seconds,
+      isTimerRunning: true,
+      eliminatedPlayerId: null,
+      roundOutcome: null,
+      currentScreen: 'DISCUSSION_TIMER'
     });
   },
 
@@ -395,6 +553,8 @@ export const useGameStore = create<GameState>((set, get) => ({
         selectedWordItem: null,
         currentRevealIndex: 0,
         eliminatedPlayerId: null,
+        currentRound: 1,
+        roundOutcome: null,
         winner: null,
       });
     }

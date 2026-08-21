@@ -57,7 +57,8 @@ export const VotingScreen: React.FC = () => {
     }
   };
 
-  const selectedPlayer = players.find((p) => p.id === selectedPlayerId);
+  const activePlayers = players.filter((p) => !p.isEliminated);
+  const selectedPlayer = activePlayers.find((p) => p.id === selectedPlayerId);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -78,7 +79,7 @@ export const VotingScreen: React.FC = () => {
           contentContainerStyle={styles.playersList}
           showsVerticalScrollIndicator={false}
         >
-          {players.map((player) => {
+          {activePlayers.map((player) => {
             const isSelected = selectedPlayerId === player.id;
             return (
               <TouchableOpacity

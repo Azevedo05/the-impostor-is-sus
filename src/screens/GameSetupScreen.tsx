@@ -15,7 +15,7 @@ import {
   X,
   Search,
   User,
-  UserX,
+  Glasses,
   Clock,
   Minus,
   Infinity as InfinityIcon,
@@ -128,7 +128,7 @@ export const GameSetupScreen: React.FC = () => {
           <View style={styles.imposterHeaderRow}>
             <View style={styles.imposterTitleGroup}>
               <View style={styles.imposterIconCircle}>
-                <UserX size={22} color={COLORS.primaryRed} strokeWidth={2.8} />
+                <User size={22} color={COLORS.primaryRed} strokeWidth={2.8} />
               </View>
               <View>
                 <Text style={styles.imposterCardTitle}>{t(language, 'impostersLabel')}</Text>
@@ -236,7 +236,7 @@ export const GameSetupScreen: React.FC = () => {
           <View style={styles.settingItemRow}>
             <View style={styles.settingTextContainer}>
               <View style={styles.settingLabelGroup}>
-                <User size={22} color={COLORS.primaryRed} strokeWidth={2.8} />
+                <Glasses size={22} color={COLORS.primaryRed} strokeWidth={2.8} />
                 <Text style={styles.settingTitle}>{t(language, 'undercoverLabel')}</Text>
               </View>
               <Text style={styles.settingSubtitle}>{t(language, 'undercoverSubtitle')}</Text>

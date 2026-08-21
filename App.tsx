@@ -15,6 +15,7 @@ import { ResultsScreen } from './src/screens/ResultsScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { HowToPlayScreen } from './src/screens/HowToPlayScreen';
 import { ScreenTransition } from './src/components/common/ScreenTransition';
+import { ScoreboardModal } from './src/components/game/ScoreboardModal';
 import { COLORS } from './src/constants/colors';
 
 export default function App() {
@@ -54,6 +55,7 @@ export default function App() {
         <ScreenTransition screenKey={currentScreen}>
           {renderScreen()}
         </ScreenTransition>
+        <ScoreboardModal />
       </GestureHandlerRootView>
     </SafeAreaProvider>
   );
