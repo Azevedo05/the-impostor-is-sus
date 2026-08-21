@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   Platform,
   TouchableOpacity,
   Alert,
@@ -84,8 +83,6 @@ export const DiscussionTimerScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-
       {/* Header with Title, Restart (Left) and End Game (Right) */}
       <HeaderBar
         title={t(language, 'discussionTitle')}
@@ -169,13 +166,12 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 6 : 4,
   },
   container: {
     flex: 1,
     paddingHorizontal: 20,
     justifyContent: 'space-between',
-    paddingBottom: Platform.OS === 'android' ? 32 : 20,
+    paddingBottom: Platform.OS === 'android' ? 24 : 16,
   },
   mainContent: {
     flex: 1,
@@ -186,7 +182,7 @@ const styles = StyleSheet.create({
     borderRadius: 26,
     borderWidth: 3,
     borderColor: COLORS.darkBorder,
-    paddingVertical: 26,
+    paddingVertical: 24,
     paddingHorizontal: 20,
     alignItems: 'center',
     shadowColor: COLORS.shadowDark,
@@ -194,22 +190,22 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.12,
     shadowRadius: 2,
     elevation: 3,
-    marginBottom: 16,
+    marginBottom: 14,
   },
   heroHeader: {
     alignItems: 'center',
-    marginBottom: 14,
+    marginBottom: 12,
   },
   heroIconCircle: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 58,
+    height: 58,
+    borderRadius: 29,
     backgroundColor: COLORS.secondaryTealLight,
     borderWidth: 2.6,
     borderColor: COLORS.darkBorder,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 10,
+    marginBottom: 8,
   },
   heroSubTitle: {
     fontSize: 16,
@@ -222,7 +218,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 2.6,
     borderColor: COLORS.darkBorder,
-    paddingVertical: 14,
+    paddingVertical: 12,
     paddingHorizontal: 22,
     width: '100%',
     alignItems: 'center',
@@ -290,6 +286,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.accentYellow,
   },
   bottomAction: {
-    marginTop: 10,
+    marginTop: 8,
   },
 });

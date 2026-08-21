@@ -1,7 +1,8 @@
 import 'react-native-gesture-handler';
 import React, { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, StatusBar } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useGameStore } from './src/store/useGameStore';
 import { SplashScreen } from './src/screens/SplashScreen';
 import { MainMenuScreen } from './src/screens/MainMenuScreen';
@@ -13,8 +14,8 @@ import { VotingScreen } from './src/screens/VotingScreen';
 import { ResultsScreen } from './src/screens/ResultsScreen';
 import { HowToPlayModal } from './src/screens/HowToPlayModal';
 import { SettingsModal } from './src/screens/SettingsModal';
-
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ScreenTransition } from './src/components/common/ScreenTransition';
+import { COLORS } from './src/constants/colors';
 
 export default function App() {
   const { currentScreen } = useGameStore();
@@ -23,6 +24,7 @@ export default function App() {
   if (!isSplashDone) {
     return (
       <SafeAreaProvider>
+        <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
         <SplashScreen onFinish={() => setIsSplashDone(true)} />
       </SafeAreaProvider>
     );
@@ -51,8 +53,11 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
+      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
       <GestureHandlerRootView style={styles.appContainer}>
-        {renderScreen()}
+        <ScreenTransition screenKey={currentScreen}>
+          {renderScreen()}
+        </ScreenTransition>
         <HowToPlayModal />
         <SettingsModal />
       </GestureHandlerRootView>
@@ -63,6 +68,6 @@ export default function App() {
 const styles = StyleSheet.create({
   appContainer: {
     flex: 1,
-    backgroundColor: '#FBF8EE',
+    backgroundColor: COLORS.background,
   },
 });

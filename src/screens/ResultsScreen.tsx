@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -36,8 +35,6 @@ export const ResultsScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-
       <View style={styles.container}>
         {/* Top: Victory Hero Banner */}
         <View
@@ -130,7 +127,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 6 : 4,
   },
   container: {
     flex: 1,
@@ -143,15 +139,15 @@ const styles = StyleSheet.create({
     borderColor: COLORS.darkBorder,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 32,
-    minHeight: 110,
+    paddingVertical: 28,
+    minHeight: 100,
     paddingHorizontal: 20,
     shadowColor: COLORS.shadowDark,
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.2,
     shadowRadius: 3,
     elevation: 6,
-    marginTop: 6,
+    marginTop: 4,
   },
   bannerTitle: {
     fontSize: 32,
@@ -170,9 +166,9 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: COLORS.darkBorder,
     alignItems: 'center',
-    paddingVertical: 18,
+    paddingVertical: 16,
     paddingHorizontal: 16,
-    marginBottom: 16,
+    marginBottom: 14,
     shadowColor: COLORS.shadowDark,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
@@ -199,7 +195,7 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: COLORS.darkBorder,
     alignItems: 'center',
-    paddingVertical: 18,
+    paddingVertical: 16,
     paddingHorizontal: 16,
     shadowColor: COLORS.shadowDark,
     shadowOffset: { width: 0, height: 2 },
@@ -226,7 +222,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 2.2,
     borderColor: COLORS.primaryRed,
-    paddingVertical: 12,
+    paddingVertical: 10,
     paddingHorizontal: 16,
     marginVertical: 3,
     width: '100%',

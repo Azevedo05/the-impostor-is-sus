@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   ScrollView,
   TouchableOpacity,
   Platform,
@@ -62,8 +61,6 @@ export const VotingScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-
       <HeaderBar
         title={t(language, 'votingTitle')}
         onRestart={handleRestartPress}
@@ -145,20 +142,19 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 6 : 4,
   },
   container: {
     flex: 1,
     paddingHorizontal: 20,
     justifyContent: 'space-between',
-    paddingBottom: Platform.OS === 'android' ? 30 : 20,
+    paddingBottom: Platform.OS === 'android' ? 24 : 16,
   },
   instructionText: {
     fontSize: 16,
     fontWeight: '800',
     color: COLORS.textMuted,
     textAlign: 'center',
-    marginBottom: 15,
+    marginBottom: 10,
   },
   playersList: {
     paddingBottom: 10,
@@ -214,6 +210,6 @@ const styles = StyleSheet.create({
   bottomAction: {
     minHeight: 64,
     justifyContent: 'center',
-    marginTop: 10,
+    marginTop: 8,
   },
 });

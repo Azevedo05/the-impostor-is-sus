@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   ScrollView,
   Platform,
 } from 'react-native';
@@ -43,8 +42,6 @@ export const ThemeSelectorScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-
       {/* Header with Title and Back Arrow */}
       <HeaderBar
         title={t(language, 'themeTitle')}
@@ -68,7 +65,7 @@ export const ThemeSelectorScreen: React.FC = () => {
           textColor={COLORS.textDark}
           icon={<Dices size={26} color={COLORS.textDark} strokeWidth={2.6} />}
           onPress={selectAllCategories}
-          style={{ marginBottom: 12 }}
+          style={{ marginBottom: 10 }}
         />
 
         {/* 2-Column Grid of Categories (Unselected by default) */}
@@ -107,19 +104,18 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 6 : 4,
   },
   scrollContent: {
     paddingHorizontal: 16,
-    paddingBottom: Platform.OS === 'android' ? 36 : 24,
+    paddingBottom: Platform.OS === 'android' ? 28 : 20,
   },
   instructionText: {
     fontSize: 16,
     fontWeight: '900',
     color: COLORS.textDark,
     textAlign: 'center',
-    marginTop: 6,
-    marginBottom: 14,
+    marginTop: 2,
+    marginBottom: 10,
   },
   gridContainer: {
     flexDirection: 'row',
@@ -132,7 +128,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   startBtnWrapper: {
-    marginTop: 16,
+    marginTop: 14,
     paddingHorizontal: 4,
   },
 });

@@ -7,10 +7,9 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
-  StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Globe, Vibrate, Info } from 'lucide-react-native';
+import { Globe, Info } from 'lucide-react-native';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';
 import { t } from '../i18n';
@@ -113,12 +112,11 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 6 : 4,
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingVertical: 10,
-    paddingBottom: Platform.OS === 'android' ? 36 : 24,
+    paddingVertical: 6,
+    paddingBottom: Platform.OS === 'android' ? 28 : 20,
   },
   card: {
     backgroundColor: '#FFFFFF',
@@ -126,7 +124,7 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: COLORS.darkBorder,
     padding: 18,
-    marginVertical: 8,
+    marginVertical: 6,
     shadowColor: COLORS.shadowDark,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.1,
@@ -136,7 +134,7 @@ const styles = StyleSheet.create({
   cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 14,
+    marginBottom: 12,
   },
   cardTitle: {
     fontSize: 18,
@@ -145,7 +143,7 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   langChoiceRow: {
-    marginTop: 4,
+    marginTop: 2,
   },
   choiceBtn: {
     paddingVertical: 12,
@@ -154,7 +152,7 @@ const styles = StyleSheet.create({
     borderWidth: 2.5,
     borderColor: COLORS.darkBorder,
     backgroundColor: '#FFFFFF',
-    marginVertical: 5,
+    marginVertical: 4,
   },
   choiceBtnActive: {
     backgroundColor: COLORS.accentYellow,
@@ -179,6 +177,6 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   bottomBtn: {
-    marginTop: 20,
+    marginTop: 16,
   },
 });

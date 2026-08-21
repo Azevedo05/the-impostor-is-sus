@@ -25,7 +25,7 @@ interface CategoryCardProps {
   onPress: () => void;
 }
 
-export const CategoryCard: React.FC<CategoryCardProps> = ({
+export const CategoryCard: React.FC<CategoryCardProps> = React.memo(({
   category,
   isSelected,
   language,
@@ -100,7 +100,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
       </View>
     </TouchableOpacity>
   );
-};
+});
 
 const styles = StyleSheet.create({
   card: {

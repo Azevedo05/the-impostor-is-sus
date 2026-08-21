@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   Platform,
   Animated,
   TouchableWithoutFeedback,
@@ -186,8 +185,6 @@ export const PassAndPlayScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-
       {/* Header with Restart (Left) and End Game (Right) with native Alert confirmation */}
       <HeaderBar
         onRestart={handleRestartPress}
@@ -266,20 +263,19 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 6 : 4,
   },
   container: {
     flex: 1,
     paddingHorizontal: 20,
     justifyContent: 'space-between',
-    paddingBottom: Platform.OS === 'android' ? 30 : 20,
+    paddingBottom: Platform.OS === 'android' ? 24 : 16,
   },
   playerCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 24,
     borderWidth: 3,
     borderColor: COLORS.darkBorder,
-    paddingVertical: 18,
+    paddingVertical: 14,
     paddingHorizontal: 24,
     alignItems: 'center',
     justifyContent: 'center',
@@ -288,10 +284,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 1,
     elevation: 3,
-    marginVertical: 4,
+    marginVertical: 2,
   },
   playerNameText: {
-    fontSize: 30,
+    fontSize: 28,
     fontWeight: '900',
     color: COLORS.textDark,
     textAlign: 'center',
@@ -299,7 +295,7 @@ const styles = StyleSheet.create({
   },
   secretCardContainer: {
     flex: 1,
-    marginVertical: 14,
+    marginVertical: 10,
     borderRadius: 26,
     borderWidth: 3.5,
     borderColor: COLORS.darkBorder,
@@ -325,7 +321,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.darkBorder,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 20,
+    marginBottom: 16,
     shadowColor: COLORS.shadowDark,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.15,
@@ -357,7 +353,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     color: COLORS.textDark,
     textAlign: 'center',
-    marginBottom: 16,
+    marginBottom: 14,
   },
   clueGroup: {
     alignItems: 'center',
@@ -396,7 +392,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingVertical: 6,
     paddingHorizontal: 14,
-    marginTop: 10,
+    marginTop: 8,
   },
   releaseHintText: {
     fontSize: 12,

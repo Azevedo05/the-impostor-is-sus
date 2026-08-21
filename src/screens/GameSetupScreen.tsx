@@ -3,12 +3,10 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   ScrollView,
   TextInput,
   TouchableOpacity,
   Platform,
-  KeyboardAvoidingView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -75,231 +73,224 @@ export const GameSetupScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-
       {/* Header */}
       <HeaderBar
         title={t(language, 'setupTitle')}
         onBack={() => setScreen('MAIN_MENU')}
       />
 
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
-        <ScrollView
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-        >
-          {/* Reorderable / Draggable Player List */}
-          <DraggablePlayerList
-            players={players}
-            onUpdateName={updatePlayerName}
-            onRemovePlayer={removePlayer}
-            onSetPlayers={setPlayers}
-            inputRefs={inputRefs}
-            placeholderText={t(language, 'playerPlaceholder')}
-          />
+        {/* Reorderable / Draggable Player List */}
+        <DraggablePlayerList
+          players={players}
+          onUpdateName={updatePlayerName}
+          onRemovePlayer={removePlayer}
+          onSetPlayers={setPlayers}
+          inputRefs={inputRefs}
+          placeholderText={t(language, 'playerPlaceholder')}
+        />
 
-          {/* Add Player Button */}
-          <BouncyButton
-            title={t(language, 'addPlayer')}
-            bgColor={COLORS.secondaryTeal}
-            textColor={COLORS.textDark}
-            icon={<Plus size={22} color={COLORS.textDark} strokeWidth={3} />}
-            onPress={handleAddPlayer}
-            style={{ marginVertical: 6 }}
-          />
+        {/* Add Player Button */}
+        <BouncyButton
+          title={t(language, 'addPlayer')}
+          bgColor={COLORS.secondaryTeal}
+          textColor={COLORS.textDark}
+          icon={<Plus size={22} color={COLORS.textDark} strokeWidth={3} />}
+          onPress={handleAddPlayer}
+          style={{ marginVertical: 6 }}
+        />
 
-          {/* Clean & Balanced Imposter Configuration Card */}
-          <View style={styles.imposterCard}>
-            <View style={styles.imposterHeaderRow}>
-              <View style={styles.imposterTitleGroup}>
-                <View style={styles.imposterIconCircle}>
-                  <UserX size={22} color={COLORS.primaryRed} strokeWidth={2.8} />
-                </View>
-                <View>
-                  <Text style={styles.imposterCardTitle}>{t(language, 'impostersLabel')}</Text>
-                  <Text style={styles.imposterCardSubtitle}>
-                    {`${language === 'pt-PT' ? 'Máximo' : 'Max'}: ${maxImposters}`}
-                  </Text>
-                </View>
+        {/* Clean & Balanced Imposter Configuration Card */}
+        <View style={styles.imposterCard}>
+          <View style={styles.imposterHeaderRow}>
+            <View style={styles.imposterTitleGroup}>
+              <View style={styles.imposterIconCircle}>
+                <UserX size={22} color={COLORS.primaryRed} strokeWidth={2.8} />
               </View>
-
-              {/* Manual Switch */}
-              <View style={styles.imposterToggleWrapper}>
-                <Text style={styles.imposterToggleLabel}>{t(language, 'manualToggle')}</Text>
-                <CustomSwitch
-                  value={settings.isManualImposters}
-                  onValueChange={setManualImposters}
-                  activeColor={COLORS.secondaryTeal}
-                />
-              </View>
-            </View>
-
-            <View style={styles.divider} />
-
-            {/* Imposter Counter and Controls Row */}
-            <View style={styles.imposterControlRow}>
-              <View style={styles.imposterBadgePill}>
-                <Text style={styles.imposterCountBig}>{settings.imposterCount}</Text>
-                <Text style={styles.imposterCountSub}>
-                  {settings.imposterCount === 1
-                    ? t(language, 'imposterSingular')
-                    : t(language, 'impostersLabel')}
+              <View>
+                <Text style={styles.imposterCardTitle}>{t(language, 'impostersLabel')}</Text>
+                <Text style={styles.imposterCardSubtitle}>
+                  {`${language === 'pt-PT' ? 'Máximo' : 'Max'}: ${maxImposters}`}
                 </Text>
               </View>
+            </View>
 
-              {/* Stepper with +/- */}
-              <View
-                style={[
-                  styles.stepperContainer,
-                  !settings.isManualImposters && styles.stepperDisabled,
-                ]}
+            {/* Manual Switch */}
+            <View style={styles.imposterToggleWrapper}>
+              <Text style={styles.imposterToggleLabel}>{t(language, 'manualToggle')}</Text>
+              <CustomSwitch
+                value={settings.isManualImposters}
+                onValueChange={setManualImposters}
+                activeColor={COLORS.secondaryTeal}
+              />
+            </View>
+          </View>
+
+          <View style={styles.divider} />
+
+          {/* Imposter Counter and Controls Row */}
+          <View style={styles.imposterControlRow}>
+            <View style={styles.imposterBadgePill}>
+              <Text style={styles.imposterCountBig}>{settings.imposterCount}</Text>
+              <Text style={styles.imposterCountSub}>
+                {settings.imposterCount === 1
+                  ? t(language, 'imposterSingular')
+                  : t(language, 'impostersLabel')}
+              </Text>
+            </View>
+
+            {/* Stepper with +/- */}
+            <View
+              style={[
+                styles.stepperContainer,
+                !settings.isManualImposters && styles.stepperDisabled,
+              ]}
+            >
+              <TouchableOpacity
+                onPress={handleImposterDecrement}
+                disabled={!settings.isManualImposters || settings.imposterCount <= 1}
+                style={styles.stepBtn}
+                activeOpacity={0.7}
               >
-                <TouchableOpacity
-                  onPress={handleImposterDecrement}
-                  disabled={!settings.isManualImposters || settings.imposterCount <= 1}
-                  style={styles.stepBtn}
-                  activeOpacity={0.7}
-                >
-                  <Minus
-                    size={20}
-                    color={
-                      !settings.isManualImposters || settings.imposterCount <= 1
-                        ? '#BDBDBD'
-                        : COLORS.textDark
-                    }
-                    strokeWidth={3}
-                  />
-                </TouchableOpacity>
+                <Minus
+                  size={20}
+                  color={
+                    !settings.isManualImposters || settings.imposterCount <= 1
+                      ? '#BDBDBD'
+                      : COLORS.textDark
+                  }
+                  strokeWidth={3}
+                />
+              </TouchableOpacity>
 
-                <View style={styles.stepDivider} />
+              <View style={styles.stepDivider} />
 
-                <TouchableOpacity
-                  onPress={handleImposterIncrement}
-                  disabled={
+              <TouchableOpacity
+                onPress={handleImposterIncrement}
+                disabled={
+                  !settings.isManualImposters ||
+                  settings.imposterCount >= maxImposters
+                }
+                style={styles.stepBtn}
+                activeOpacity={0.7}
+              >
+                <Plus
+                  size={20}
+                  color={
                     !settings.isManualImposters ||
                     settings.imposterCount >= maxImposters
+                      ? '#BDBDBD'
+                      : COLORS.textDark
                   }
-                  style={styles.stepBtn}
-                  activeOpacity={0.7}
-                >
-                  <Plus
-                    size={20}
-                    color={
-                      !settings.isManualImposters ||
-                      settings.imposterCount >= maxImposters
-                        ? '#BDBDBD'
-                        : COLORS.textDark
-                    }
-                    strokeWidth={3}
-                  />
-                </TouchableOpacity>
-              </View>
+                  strokeWidth={3}
+                />
+              </TouchableOpacity>
             </View>
           </View>
+        </View>
 
-          {/* Settings Box: Pistas, Modo Infiltrado, Tempo */}
-          <View style={styles.settingsGroupCard}>
-            {/* Pistas (Clues) */}
-            <View style={styles.settingItemRow}>
-              <View style={styles.settingTextContainer}>
-                <View style={styles.settingLabelGroup}>
-                  <Search size={22} color="#FF9800" strokeWidth={3} />
-                  <Text style={styles.settingTitle}>{t(language, 'cluesLabel')}</Text>
-                </View>
-                <Text style={styles.settingSubtitle}>{t(language, 'cluesSubtitle')}</Text>
-              </View>
-              <CustomSwitch
-                value={settings.cluesEnabled}
-                onValueChange={toggleClues}
-                activeColor={COLORS.accentYellow}
-              />
-            </View>
-
-            <View style={styles.divider} />
-
-            {/* Modo Infiltrado (Undercover) */}
-            <View style={styles.settingItemRow}>
-              <View style={styles.settingTextContainer}>
-                <View style={styles.settingLabelGroup}>
-                  <User size={22} color={COLORS.primaryRed} strokeWidth={2.8} />
-                  <Text style={styles.settingTitle}>{t(language, 'undercoverLabel')}</Text>
-                </View>
-                <Text style={styles.settingSubtitle}>{t(language, 'undercoverSubtitle')}</Text>
-              </View>
-              <CustomSwitch
-                value={settings.undercoverEnabled}
-                onValueChange={toggleUndercover}
-                activeColor={COLORS.accentYellow}
-              />
-            </View>
-
-            <View style={styles.divider} />
-
-            {/* Tempo de Discussão (Timer) */}
-            <View style={styles.settingItemColumn}>
+        {/* Settings Box: Pistas, Modo Infiltrado, Tempo */}
+        <View style={styles.settingsGroupCard}>
+          {/* Pistas (Clues) */}
+          <View style={styles.settingItemRow}>
+            <View style={styles.settingTextContainer}>
               <View style={styles.settingLabelGroup}>
-                <Clock size={22} color={COLORS.secondaryTeal} strokeWidth={2.8} />
-                <Text style={styles.settingTitle}>{t(language, 'timerLabel')}</Text>
+                <Search size={22} color="#FF9800" strokeWidth={3} />
+                <Text style={styles.settingTitle}>{t(language, 'cluesLabel')}</Text>
               </View>
-
-              {/* 4 Comic Pill Buttons */}
-              <View style={styles.timerPillsRow}>
-                {[
-                  { id: 'none', label: '∞', isIcon: true },
-                  { id: '1min', label: '1m', isIcon: false },
-                  { id: '3min', label: '3m', isIcon: false },
-                  { id: '5min', label: '5m', isIcon: false },
-                ].map((opt) => {
-                  const isSelected = settings.timerDuration === opt.id;
-                  return (
-                    <TouchableOpacity
-                      key={opt.id}
-                      onPress={() => setTimerDuration(opt.id as TimerOption)}
-                      style={[
-                        styles.timerPillBtn,
-                        isSelected && styles.timerPillBtnActive,
-                      ]}
-                      activeOpacity={0.75}
-                    >
-                      {opt.isIcon ? (
-                        <InfinityIcon
-                          size={24}
-                          color={COLORS.textDark}
-                          strokeWidth={3}
-                        />
-                      ) : (
-                        <Text
-                          style={[
-                            styles.timerPillText,
-                            isSelected && styles.timerPillTextActive,
-                          ]}
-                        >
-                          {opt.label}
-                        </Text>
-                      )}
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
+              <Text style={styles.settingSubtitle}>{t(language, 'cluesSubtitle')}</Text>
             </View>
-          </View>
-
-          {/* Continue Button */}
-          <View style={styles.continueSection}>
-            <BouncyButton
-              title={t(language, 'continue')}
-              size="large"
-              bgColor={COLORS.primaryRed}
-              textColor="#FFFFFF"
-              onPress={() => setScreen('THEME_SELECTOR')}
+            <CustomSwitch
+              value={settings.cluesEnabled}
+              onValueChange={toggleClues}
+              activeColor={COLORS.accentYellow}
             />
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+
+          <View style={styles.divider} />
+
+          {/* Modo Infiltrado (Undercover) */}
+          <View style={styles.settingItemRow}>
+            <View style={styles.settingTextContainer}>
+              <View style={styles.settingLabelGroup}>
+                <User size={22} color={COLORS.primaryRed} strokeWidth={2.8} />
+                <Text style={styles.settingTitle}>{t(language, 'undercoverLabel')}</Text>
+              </View>
+              <Text style={styles.settingSubtitle}>{t(language, 'undercoverSubtitle')}</Text>
+            </View>
+            <CustomSwitch
+              value={settings.undercoverEnabled}
+              onValueChange={toggleUndercover}
+              activeColor={COLORS.accentYellow}
+            />
+          </View>
+
+          <View style={styles.divider} />
+
+          {/* Tempo de Discussão (Timer) */}
+          <View style={styles.settingItemColumn}>
+            <View style={styles.settingLabelGroup}>
+              <Clock size={22} color={COLORS.secondaryTeal} strokeWidth={2.8} />
+              <Text style={styles.settingTitle}>{t(language, 'timerLabel')}</Text>
+            </View>
+
+            {/* 4 Comic Pill Buttons */}
+            <View style={styles.timerPillsRow}>
+              {[
+                { id: 'none', label: '∞', isIcon: true },
+                { id: '1min', label: '1m', isIcon: false },
+                { id: '3min', label: '3m', isIcon: false },
+                { id: '5min', label: '5m', isIcon: false },
+              ].map((opt) => {
+                const isSelected = settings.timerDuration === opt.id;
+                return (
+                  <TouchableOpacity
+                    key={opt.id}
+                    onPress={() => setTimerDuration(opt.id as TimerOption)}
+                    style={[
+                      styles.timerPillBtn,
+                      isSelected && styles.timerPillBtnActive,
+                    ]}
+                    activeOpacity={0.75}
+                  >
+                    {opt.isIcon ? (
+                      <InfinityIcon
+                        size={24}
+                        color={COLORS.textDark}
+                        strokeWidth={3}
+                      />
+                    ) : (
+                      <Text
+                        style={[
+                          styles.timerPillText,
+                          isSelected && styles.timerPillTextActive,
+                        ]}
+                      >
+                        {opt.label}
+                      </Text>
+                    )}
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
+        </View>
+
+        {/* Continue Button */}
+        <View style={styles.continueSection}>
+          <BouncyButton
+            title={t(language, 'continue')}
+            size="large"
+            bgColor={COLORS.primaryRed}
+            textColor="#FFFFFF"
+            onPress={() => setScreen('THEME_SELECTOR')}
+          />
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };
@@ -308,85 +299,13 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 6 : 4,
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingBottom: Platform.OS === 'android' ? 36 : 24,
+    paddingBottom: Platform.OS === 'android' ? 28 : 20,
   },
   playerList: {
     marginBottom: 4,
-  },
-  playerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    borderWidth: 2.8,
-    borderColor: COLORS.darkBorder,
-    marginVertical: 5,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    shadowColor: COLORS.shadowDark,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.08,
-    shadowRadius: 1,
-    elevation: 2,
-  },
-  playerAvatarBadge: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: COLORS.secondaryTealLight,
-    borderWidth: 2,
-    borderColor: COLORS.darkBorder,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  playerAvatarNumber: {
-    fontSize: 14,
-    fontWeight: '900',
-    color: COLORS.textDark,
-  },
-  playerInput: {
-    flex: 1,
-    fontSize: 17,
-    fontWeight: '900',
-    color: COLORS.textDark,
-    paddingVertical: 4,
-  },
-  playerActionsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginLeft: 6,
-  },
-  reorderBtn: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: '#F5F4EE',
-    borderWidth: 1.8,
-    borderColor: COLORS.darkBorder,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginHorizontal: 2,
-  },
-  reorderBtnDisabled: {
-    opacity: 0.35,
-    backgroundColor: '#FAF9F5',
-    borderColor: '#D8D6CC',
-  },
-  deleteIconBtn: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: COLORS.primaryRed,
-    borderWidth: 1.8,
-    borderColor: COLORS.darkBorder,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: 4,
   },
   imposterCard: {
     backgroundColor: '#FFFFFF',
@@ -395,7 +314,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.darkBorder,
     paddingVertical: 12,
     paddingHorizontal: 16,
-    marginVertical: 8,
+    marginVertical: 6,
     shadowColor: COLORS.shadowDark,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.08,
@@ -406,7 +325,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingBottom: 10,
+    paddingBottom: 8,
   },
   imposterTitleGroup: {
     flexDirection: 'row',
@@ -447,7 +366,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: 10,
+    paddingTop: 8,
   },
   imposterBadgePill: {
     flexDirection: 'row',
@@ -512,10 +431,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 10,
+    paddingVertical: 8,
   },
   settingItemColumn: {
-    paddingVertical: 10,
+    paddingVertical: 8,
   },
   settingTextContainer: {
     flex: 1,
@@ -549,7 +468,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 10,
+    marginTop: 8,
     marginHorizontal: -3,
   },
   timerPillBtn: {
@@ -583,6 +502,6 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   continueSection: {
-    marginTop: 14,
+    marginTop: 12,
   },
 });

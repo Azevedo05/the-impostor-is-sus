@@ -2,7 +2,6 @@ import React from 'react';
 import {
   View,
   StyleSheet,
-  StatusBar,
   TouchableOpacity,
   Platform,
   ScrollView,
@@ -24,20 +23,26 @@ export const MainMenuScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-
       <ScrollView
         contentContainerStyle={styles.scrollContainer}
         showsVerticalScrollIndicator={false}
         bounces={false}
       >
-        {/* Top Bar with Settings Icon Button in Top Right */}
+        {/* Top Bar with How to Play (Left) and Settings (Right) */}
         <View style={styles.topBar}>
-          <View style={styles.topBarPlaceholder} />
+          <TouchableOpacity
+            activeOpacity={0.75}
+            onPress={() => setActiveModal('HOW_TO_PLAY')}
+            style={styles.circleIconBtn}
+            accessibilityLabel={t(language, 'howToPlay')}
+          >
+            <BookOpen size={24} color={COLORS.textDark} strokeWidth={2.6} />
+          </TouchableOpacity>
+
           <TouchableOpacity
             activeOpacity={0.75}
             onPress={() => setActiveModal('SETTINGS')}
-            style={styles.settingsIconBtn}
+            style={styles.circleIconBtn}
             accessibilityLabel={t(language, 'settings')}
           >
             <Settings size={24} color={COLORS.textDark} strokeWidth={2.6} />
@@ -46,10 +51,10 @@ export const MainMenuScreen: React.FC = () => {
 
         {/* Center Vector Comic Title Logo - Zero Clipping on Any Screen */}
         <View style={styles.logoWrapper}>
-          <GameLogo width={320} height={255} />
+          <GameLogo width={330} height={265} />
         </View>
 
-        {/* Big Action Buttons */}
+        {/* Hero Play Button */}
         <View style={styles.buttonGroup}>
           <BouncyButton
             title={t(language, 'play')}
@@ -57,24 +62,6 @@ export const MainMenuScreen: React.FC = () => {
             bgColor={COLORS.primaryRed}
             textColor="#FFFFFF"
             onPress={() => setScreen('GAME_SETUP')}
-          />
-
-          <BouncyButton
-            title={t(language, 'howToPlay')}
-            size="normal"
-            bgColor={COLORS.secondaryTeal}
-            textColor={COLORS.textDark}
-            icon={<BookOpen size={24} color={COLORS.textDark} strokeWidth={2.8} />}
-            onPress={() => setActiveModal('HOW_TO_PLAY')}
-          />
-
-          <BouncyButton
-            title={t(language, 'settings')}
-            size="normal"
-            bgColor={COLORS.secondaryTeal}
-            textColor={COLORS.textDark}
-            icon={<Settings size={24} color={COLORS.textDark} strokeWidth={2.8} />}
-            onPress={() => setActiveModal('SETTINGS')}
           />
         </View>
       </ScrollView>
@@ -86,25 +73,21 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 8 : 6,
   },
   scrollContainer: {
     flexGrow: 1,
     paddingHorizontal: 22,
     justifyContent: 'space-between',
-    paddingBottom: Platform.OS === 'android' ? 30 : 20,
+    paddingBottom: Platform.OS === 'android' ? 24 : 16,
   },
   topBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 4,
-    paddingBottom: 4,
+    paddingTop: 8,
+    paddingBottom: 6,
   },
-  topBarPlaceholder: {
-    width: 44,
-  },
-  settingsIconBtn: {
+  circleIconBtn: {
     width: 46,
     height: 46,
     borderRadius: 23,
@@ -122,10 +105,11 @@ const styles = StyleSheet.create({
   logoWrapper: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginVertical: 10,
+    marginVertical: 'auto',
+    paddingVertical: 10,
   },
   buttonGroup: {
     width: '100%',
-    paddingBottom: 15,
+    paddingBottom: 10,
   },
 });

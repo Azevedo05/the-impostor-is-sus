@@ -6,7 +6,6 @@ import {
   Modal,
   ScrollView,
   Platform,
-  StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Eye, MessageSquare, CheckSquare } from 'lucide-react-native';
@@ -113,12 +112,11 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 6 : 4,
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingVertical: 10,
-    paddingBottom: Platform.OS === 'android' ? 36 : 24,
+    paddingVertical: 6,
+    paddingBottom: Platform.OS === 'android' ? 28 : 20,
   },
   stepCard: {
     flexDirection: 'row',
@@ -127,7 +125,7 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: COLORS.darkBorder,
     padding: 16,
-    marginVertical: 8,
+    marginVertical: 6,
     alignItems: 'center',
     shadowColor: COLORS.shadowDark,
     shadowOffset: { width: 0, height: 3 },
@@ -162,6 +160,6 @@ const styles = StyleSheet.create({
     lineHeight: 19,
   },
   bottomBtn: {
-    marginTop: 20,
+    marginTop: 16,
   },
 });
