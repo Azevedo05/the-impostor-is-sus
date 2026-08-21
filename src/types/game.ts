@@ -1,0 +1,60 @@
+export type Language = 'pt-PT' | 'en';
+
+export type GameScreen = 
+  | 'MAIN_MENU'
+  | 'GAME_SETUP'
+  | 'THEME_SELECTOR'
+  | 'PASS_AND_PLAY'
+  | 'DISCUSSION_TIMER'
+  | 'VOTING'
+  | 'RESULTS';
+
+export type PlayerRole = 'CIVILIAN' | 'IMPOSTER' | 'UNDERCOVER';
+
+export interface Player {
+  id: string;
+  name: string;
+  role?: PlayerRole;
+  secretWord?: string;
+  clue?: string;
+  isEliminated?: boolean;
+}
+
+export type TimerOption = '1min' | '3min' | '5min' | 'none';
+
+export interface GameSettings {
+  language: Language;
+  imposterCount: number;
+  isManualImposters: boolean;
+  cluesEnabled: boolean;
+  undercoverEnabled: boolean;
+  timerDuration: TimerOption;
+  selectedCategories: string[]; // category IDs or 'all'
+}
+
+export interface WordItem {
+  id: string;
+  pt: {
+    word: string;
+    undercover?: string;
+    clue: string;
+  };
+  en: {
+    word: string;
+    undercover?: string;
+    clue: string;
+  };
+}
+
+export interface Category {
+  id: string;
+  color: string;
+  iconName: string;
+  pt: {
+    name: string;
+  };
+  en: {
+    name: string;
+  };
+  words: WordItem[];
+}
