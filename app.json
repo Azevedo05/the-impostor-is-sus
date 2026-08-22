@@ -9,9 +9,11 @@
       "backgroundColor": "#FBF8EE"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.azevedo05.theimpostorissus"
     },
     "android": {
+      "package": "com.azevedo05.theimpostorissus",
       "adaptiveIcon": {
         "backgroundColor": "#FBF8EE"
       }
