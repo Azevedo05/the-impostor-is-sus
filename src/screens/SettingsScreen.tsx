@@ -8,7 +8,7 @@ import {
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Globe, Info, Smartphone, RefreshCw } from 'lucide-react-native';
+import { Globe, Info, Vibrate, RefreshCw } from 'lucide-react-native';
 import * as Updates from 'expo-updates';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';
@@ -112,7 +112,7 @@ export const SettingsScreen: React.FC = () => {
           <View style={styles.switchRow}>
             <View style={styles.switchLabelGroup}>
               <View style={styles.cardHeaderNoMargin}>
-                <Smartphone size={24} color={COLORS.secondaryTeal} strokeWidth={2.6} />
+                <Vibrate size={24} color={COLORS.secondaryTeal} strokeWidth={2.6} />
                 <Text style={styles.cardTitle}>{t(language, 'hapticsOption')}</Text>
               </View>
               <Text style={styles.cardSubtitle}>{t(language, 'hapticsSubtitle')}</Text>
