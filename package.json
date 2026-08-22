@@ -12,6 +12,7 @@
     "expo": "~57.0.15",
     "expo-haptics": "~57.0.1",
     "expo-status-bar": "~57.0.1",
+    "expo-updates": "~57.0.16",
     "lucide-react-native": "^0.439.0",
     "mime": "^4.1.0",
     "react": "19.2.3",
