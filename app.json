@@ -25,6 +25,12 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "a90e64b1-cf18-49ad-9fd0-24a55eb91363"
+      }
+    },
+    "owner": "azevedo12"
   }
 }
