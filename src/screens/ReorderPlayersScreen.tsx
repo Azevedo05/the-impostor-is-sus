@@ -136,7 +136,6 @@ export const ReorderPlayersScreen: React.FC = () => {
           size="large"
           bgColor={COLORS.secondaryTeal}
           textColor={COLORS.textDark}
-          icon={<Check size={22} color={COLORS.textDark} strokeWidth={3} />}
           onPress={() => setScreen('GAME_SETUP')}
         />
       </View>

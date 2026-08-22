@@ -156,7 +156,6 @@ export const DiscussionTimerScreen: React.FC = () => {
             size="large"
             bgColor={COLORS.primaryRed}
             textColor="#FFFFFF"
-            icon={<CheckSquare size={24} color="#FFFFFF" strokeWidth={2.6} />}
             onPress={() => setScreen('VOTING')}
           />
         </View>

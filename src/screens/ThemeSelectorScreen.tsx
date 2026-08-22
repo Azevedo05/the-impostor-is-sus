@@ -64,7 +64,6 @@ export const ThemeSelectorScreen: React.FC = () => {
             size="normal"
             bgColor={isAllSelected ? COLORS.accentYellow : COLORS.secondaryTeal}
             textColor={COLORS.textDark}
-            icon={<Dices size={22} color={COLORS.textDark} strokeWidth={2.6} />}
             onPress={selectAllCategories}
           />
         </View>
@@ -109,7 +108,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 20,
     paddingTop: 8,
-    paddingBottom: 40,
+    paddingBottom: Platform.OS === 'android' ? 34 : 26,
   },
   instructionText: {
     fontSize: 14,
@@ -128,14 +127,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    marginBottom: 24,
+    marginBottom: 0,
   },
   gridItemWrapper: {
     width: '48%',
     marginBottom: 14,
   },
   startBtnWrapper: {
-    marginTop: 8,
-    marginBottom: 16,
+    marginTop: 0,
+    marginBottom: 0,
   },
 });

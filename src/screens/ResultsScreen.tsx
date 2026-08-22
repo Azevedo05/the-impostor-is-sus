@@ -85,7 +85,6 @@ export const ResultsScreen: React.FC = () => {
               size="large"
               bgColor={COLORS.accentYellow}
               textColor={COLORS.textDark}
-              icon={<ArrowRight size={22} color={COLORS.textDark} strokeWidth={3} />}
               onPress={startNextRound}
             />
 
@@ -94,7 +93,6 @@ export const ResultsScreen: React.FC = () => {
               size="normal"
               bgColor="#FFFFFF"
               textColor={COLORS.textDark}
-              icon={<Home size={22} color={COLORS.textDark} strokeWidth={2.8} />}
               onPress={() => setScreen('MAIN_MENU')}
               style={{ marginTop: 8 }}
             />
@@ -165,7 +163,6 @@ export const ResultsScreen: React.FC = () => {
             size="large"
             bgColor={COLORS.primaryRed}
             textColor="#FFFFFF"
-            icon={<RotateCcw size={22} color="#FFFFFF" strokeWidth={3} />}
             onPress={() => restartGame(true)}
           />
 
@@ -174,7 +171,6 @@ export const ResultsScreen: React.FC = () => {
             size="normal"
             bgColor={COLORS.accentYellow}
             textColor={COLORS.textDark}
-            icon={<Trophy size={22} color={COLORS.textDark} strokeWidth={2.6} />}
             onPress={() => setScoreboardOpen(true)}
             style={{ marginTop: 6 }}
           />
@@ -184,7 +180,6 @@ export const ResultsScreen: React.FC = () => {
             size="normal"
             bgColor={COLORS.secondaryTeal}
             textColor={COLORS.textDark}
-            icon={<Home size={22} color={COLORS.textDark} strokeWidth={2.6} />}
             onPress={() => setScreen('MAIN_MENU')}
             style={{ marginTop: 6 }}
           />

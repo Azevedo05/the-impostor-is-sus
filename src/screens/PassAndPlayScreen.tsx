@@ -243,13 +243,6 @@ export const PassAndPlayScreen: React.FC = () => {
               size="large"
               bgColor={isLastPlayer ? COLORS.primaryRed : COLORS.secondaryTeal}
               textColor={isLastPlayer ? '#FFFFFF' : COLORS.textDark}
-              icon={
-                isLastPlayer ? (
-                  <MessageSquare size={22} color="#FFFFFF" strokeWidth={2.8} />
-                ) : (
-                  <ArrowRight size={22} color={COLORS.textDark} strokeWidth={3} />
-                )
-              }
               onPress={handleNext}
             />
           )}
