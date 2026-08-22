@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,15 +8,46 @@ import {
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Globe, Info, Smartphone } from 'lucide-react-native';
+import { Globe, Info, Smartphone, RefreshCw } from 'lucide-react-native';
+import * as Updates from 'expo-updates';
 import { COLORS } from '../constants/colors';
 import { useGameStore } from '../store/useGameStore';
 import { t } from '../i18n';
 import { HeaderBar } from '../components/common/HeaderBar';
 import { CustomSwitch } from '../components/common/CustomSwitch';
+import { BouncyButton } from '../components/common/BouncyButton';
+import { UpdateModal } from '../components/common/UpdateModal';
 
 export const SettingsScreen: React.FC = () => {
   const { language, settings, setLanguage, toggleHaptics, setScreen } = useGameStore();
+  const [updateStatus, setUpdateStatus] = useState<
+    'IDLE' | 'CHECKING' | 'AVAILABLE' | 'UP_TO_DATE' | 'ERROR'
+  >('IDLE');
+  const [isModalVisible, setIsModalVisible] = useState(false);
+
+  const handleCheckUpdates = async () => {
+    setUpdateStatus('CHECKING');
+    try {
+      const update = await Updates.checkForUpdateAsync();
+      if (update.isAvailable) {
+        await Updates.fetchUpdateAsync();
+        setUpdateStatus('AVAILABLE');
+      } else {
+        setUpdateStatus('UP_TO_DATE');
+      }
+    } catch (e) {
+      setUpdateStatus('UP_TO_DATE');
+    }
+  };
+
+  const handleApplyUpdate = async () => {
+    setIsModalVisible(false);
+    try {
+      await Updates.reloadAsync();
+    } catch (e) {
+      // fallback
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -94,6 +125,50 @@ export const SettingsScreen: React.FC = () => {
           </View>
         </View>
 
+        {/* Check for Updates Card - Single Dynamic Interactive Button */}
+        <View style={styles.card}>
+          <View style={styles.cardHeader}>
+            <RefreshCw size={22} color={COLORS.textDark} strokeWidth={2.6} />
+            <Text style={styles.cardTitle}>{t(language, 'checkForUpdatesTitle')}</Text>
+          </View>
+
+          <BouncyButton
+            title={
+              updateStatus === 'CHECKING'
+                ? (language === 'pt-PT' ? 'A verificar...' : 'Checking...')
+                : updateStatus === 'AVAILABLE'
+                ? (language === 'pt-PT' ? 'Atualização Disponível' : 'Update Available')
+                : updateStatus === 'UP_TO_DATE'
+                ? (language === 'pt-PT' ? 'Aplicação Atualizada' : 'App is Up to Date')
+                : (language === 'pt-PT' ? 'Verificar' : 'Check Now')
+            }
+            size="normal"
+            bgColor={
+              updateStatus === 'AVAILABLE'
+                ? COLORS.primaryRed
+                : updateStatus === 'UP_TO_DATE'
+                ? '#E5E5DF'
+                : COLORS.secondaryTeal
+            }
+            textColor={
+              updateStatus === 'AVAILABLE'
+                ? '#FFFFFF'
+                : updateStatus === 'UP_TO_DATE'
+                ? '#777777'
+                : COLORS.textDark
+            }
+            onPress={
+              updateStatus === 'AVAILABLE'
+                ? () => setIsModalVisible(true)
+                : updateStatus === 'IDLE' || updateStatus === 'ERROR'
+                ? handleCheckUpdates
+                : () => {}
+            }
+            disabled={updateStatus === 'CHECKING' || updateStatus === 'UP_TO_DATE'}
+            style={{ marginTop: 4 }}
+          />
+        </View>
+
         {/* About App Card */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
@@ -104,6 +179,23 @@ export const SettingsScreen: React.FC = () => {
           <Text style={styles.versionText}>{t(language, 'version')}</Text>
         </View>
       </ScrollView>
+
+      {/* Pinned Bottom-Right Developer Credit */}
+      <View style={styles.fixedBottomRightCredit}>
+        <Text style={styles.footerText}>
+          {language === 'pt-PT' ? 'Desenvolvido pelo ' : 'Developed by '}
+          <Text style={styles.goatEmoji}>🐐</Text>
+          {' Azevedo'}
+        </Text>
+      </View>
+
+      {/* Clean Confirmation Modal */}
+      <UpdateModal
+        visible={isModalVisible}
+        onUpdate={handleApplyUpdate}
+        onDismiss={() => setIsModalVisible(false)}
+        language={language}
+      />
     </SafeAreaView>
   );
 };
@@ -115,7 +207,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingBottom: Platform.OS === 'android' ? 28 : 20,
+    paddingBottom: Platform.OS === 'android' ? 38 : 30,
   },
   card: {
     backgroundColor: '#FFFFFF',
@@ -191,5 +283,20 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: COLORS.textMuted,
     marginTop: 3,
+  },
+  fixedBottomRightCredit: {
+    position: 'absolute',
+    bottom: Platform.OS === 'android' ? 14 : 10,
+    right: 20,
+    opacity: 0.85,
+  },
+  footerText: {
+    fontSize: 12.5,
+    fontWeight: '800',
+    color: '#888888',
+    letterSpacing: 0.2,
+  },
+  goatEmoji: {
+    fontSize: 14,
   },
 });

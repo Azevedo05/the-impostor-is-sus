@@ -146,6 +146,12 @@ export const ptPT = {
   updateAvailableMsg: "Existe uma nova versão da aplicação com melhorias. Queres atualizar e recarregar agora?",
   updateNowBtn: "Atualizar Agora",
   updateLaterBtn: "Mais Tarde",
+  checkForUpdatesTitle: "Procurar Atualizações",
+  checkForUpdatesBtn: "Verificar",
+  checkingUpdatesText: "A procurar atualizações...",
+  appUpToDateText: "A tua aplicação está atualizada.",
+  updateReadyText: "Nova versão encontrada!",
+  errorCheckingUpdates: "Não foi possível verificar. Tenta mais tarde.",
 };
 
 export const enUS = {
@@ -296,4 +302,10 @@ export const enUS = {
   updateAvailableMsg: "A new version of the app is available with improvements. Would you like to update and reload now?",
   updateNowBtn: "Update Now",
   updateLaterBtn: "Later",
+  checkForUpdatesTitle: "Check for Updates",
+  checkForUpdatesBtn: "Check",
+  checkingUpdatesText: "Checking for updates...",
+  appUpToDateText: "Your app is up to date.",
+  updateReadyText: "New update found!",
+  errorCheckingUpdates: "Could not check for updates. Try again later.",
 };

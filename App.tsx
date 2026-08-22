@@ -1,11 +1,10 @@
 import 'react-native-gesture-handler';
-import React, { useEffect } from 'react';
-import { StyleSheet, StatusBar, Alert } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { StyleSheet, StatusBar } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as Updates from 'expo-updates';
 import { useGameStore } from './src/store/useGameStore';
-import { t } from './src/i18n';
 import { MainMenuScreen } from './src/screens/MainMenuScreen';
 import { GameSetupScreen } from './src/screens/GameSetupScreen';
 import { ReorderPlayersScreen } from './src/screens/ReorderPlayersScreen';
@@ -18,10 +17,12 @@ import { SettingsScreen } from './src/screens/SettingsScreen';
 import { HowToPlayScreen } from './src/screens/HowToPlayScreen';
 import { ScreenTransition } from './src/components/common/ScreenTransition';
 import { ScoreboardModal } from './src/components/game/ScoreboardModal';
+import { UpdateModal } from './src/components/common/UpdateModal';
 import { COLORS } from './src/constants/colors';
 
 export default function App() {
   const { currentScreen, language } = useGameStore();
+  const [isUpdateModalVisible, setIsUpdateModalVisible] = useState(false);
 
   useEffect(() => {
     async function checkAppUpdates() {
@@ -30,22 +31,7 @@ export default function App() {
         const update = await Updates.checkForUpdateAsync();
         if (update.isAvailable) {
           await Updates.fetchUpdateAsync();
-          Alert.alert(
-            t(language, 'updateAvailableTitle'),
-            t(language, 'updateAvailableMsg'),
-            [
-              {
-                text: t(language, 'updateLaterBtn'),
-                style: 'cancel',
-              },
-              {
-                text: t(language, 'updateNowBtn'),
-                onPress: async () => {
-                  await Updates.reloadAsync();
-                },
-              },
-            ]
-          );
+          setIsUpdateModalVisible(true);
         }
       } catch (e) {
         // Offline or connection timeout - continue smoothly
@@ -53,7 +39,16 @@ export default function App() {
     }
 
     checkAppUpdates();
-  }, [language]);
+  }, []);
+
+  const handleApplyUpdate = async () => {
+    setIsUpdateModalVisible(false);
+    try {
+      await Updates.reloadAsync();
+    } catch (e) {
+      // fallback
+    }
+  };
 
   const renderScreen = () => {
     switch (currentScreen) {
@@ -90,6 +85,12 @@ export default function App() {
           {renderScreen()}
         </ScreenTransition>
         <ScoreboardModal />
+        <UpdateModal
+          visible={isUpdateModalVisible}
+          onUpdate={handleApplyUpdate}
+          onDismiss={() => setIsUpdateModalVisible(false)}
+          language={language}
+        />
       </GestureHandlerRootView>
     </SafeAreaProvider>
   );
