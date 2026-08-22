@@ -15,6 +15,7 @@ interface UpdateModalProps {
   onUpdate: () => void;
   onDismiss: () => void;
   language: 'pt-PT' | 'en';
+  variant?: 'STARTUP' | 'SETTINGS';
 }
 
 export const UpdateModal: React.FC<UpdateModalProps> = ({
@@ -22,6 +23,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
   onUpdate,
   onDismiss,
   language,
+  variant = 'STARTUP',
 }) => {
   return (
     <Modal
@@ -34,35 +36,62 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
         <View style={styles.overlay}>
           <TouchableWithoutFeedback>
             <View style={styles.modalCard}>
-              {/* Question Title */}
+              {/* Modal Title depending on variant */}
               <Text style={styles.title}>
-                {language === 'pt-PT'
-                  ? 'Deseja atualizar agora a aplicação?'
-                  : 'Do you want to update the app now?'}
+                {variant === 'SETTINGS'
+                  ? (language === 'pt-PT'
+                      ? 'Deseja atualizar agora a aplicação?'
+                      : 'Do you want to update the app now?')
+                  : (language === 'pt-PT'
+                      ? 'Nova atualização disponível'
+                      : 'New update available')}
               </Text>
 
-              {/* Side-by-Side Yes/No Buttons */}
-              <View style={styles.buttonsRow}>
-                <View style={styles.buttonWrapper}>
-                  <BouncyButton
-                    title={language === 'pt-PT' ? 'Não' : 'No'}
-                    size="normal"
-                    bgColor="#FFFFFF"
-                    textColor={COLORS.textDark}
-                    onPress={onDismiss}
-                  />
-                </View>
+              {/* Buttons depending on variant */}
+              {variant === 'SETTINGS' ? (
+                /* Settings Variant: Side-by-Side [ Não ] [ Sim ] */
+                <View style={styles.sideBySideRow}>
+                  <View style={styles.buttonFlex}>
+                    <BouncyButton
+                      title={language === 'pt-PT' ? 'Não' : 'No'}
+                      size="normal"
+                      bgColor="#FFFFFF"
+                      textColor={COLORS.textDark}
+                      onPress={onDismiss}
+                    />
+                  </View>
 
-                <View style={styles.buttonWrapper}>
+                  <View style={styles.buttonFlex}>
+                    <BouncyButton
+                      title={language === 'pt-PT' ? 'Sim' : 'Yes'}
+                      size="normal"
+                      bgColor={COLORS.primaryRed}
+                      textColor="#FFFFFF"
+                      onPress={onUpdate}
+                    />
+                  </View>
+                </View>
+              ) : (
+                /* Startup Variant: [ Atualizar ] & [ Mais Tarde ] */
+                <View style={styles.verticalStack}>
                   <BouncyButton
-                    title={language === 'pt-PT' ? 'Sim' : 'Yes'}
-                    size="normal"
+                    title={language === 'pt-PT' ? 'Atualizar' : 'Update'}
+                    size="large"
                     bgColor={COLORS.primaryRed}
                     textColor="#FFFFFF"
                     onPress={onUpdate}
                   />
+
+                  <BouncyButton
+                    title={language === 'pt-PT' ? 'Mais Tarde' : 'Later'}
+                    size="normal"
+                    bgColor="#FFFFFF"
+                    textColor={COLORS.textDark}
+                    onPress={onDismiss}
+                    style={{ marginTop: 10 }}
+                  />
                 </View>
-              </View>
+              )}
             </View>
           </TouchableWithoutFeedback>
         </View>
@@ -95,23 +124,26 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   title: {
-    fontSize: 19,
+    fontSize: 20,
     fontFamily: Platform.select({ ios: 'Helvetica Neue', android: 'Roboto', default: 'sans-serif' }),
     fontWeight: '900',
     color: COLORS.textDark,
     textAlign: 'center',
     marginBottom: 20,
-    lineHeight: 25,
+    lineHeight: 26,
     letterSpacing: -0.2,
   },
-  buttonsRow: {
+  sideBySideRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
     gap: 12,
   },
-  buttonWrapper: {
+  buttonFlex: {
     flex: 1,
+  },
+  verticalStack: {
+    width: '100%',
   },
 });

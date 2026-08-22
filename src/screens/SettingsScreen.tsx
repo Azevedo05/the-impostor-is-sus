@@ -195,6 +195,7 @@ export const SettingsScreen: React.FC = () => {
         onUpdate={handleApplyUpdate}
         onDismiss={() => setIsModalVisible(false)}
         language={language}
+        variant="SETTINGS"
       />
     </SafeAreaView>
   );
