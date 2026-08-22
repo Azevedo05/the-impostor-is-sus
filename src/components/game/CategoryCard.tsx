@@ -14,6 +14,12 @@ import {
   Sun,
   Gamepad2,
   Music,
+  Globe,
+  Flag,
+  ShoppingBag,
+  Sparkles,
+  Star,
+  Tv,
 } from 'lucide-react-native';
 import { COLORS } from '../../constants/colors';
 import { Category, Language } from '../../types/game';
@@ -33,12 +39,24 @@ export const CategoryCard: React.FC<CategoryCardProps> = React.memo(({
 }) => {
   const getIcon = () => {
     switch (category.id) {
+      case 'celebrities':
+        return <Star size={36} color="#000000" strokeWidth={2.6} />;
       case 'animals':
         return <PawPrint size={36} color="#000000" strokeWidth={2.6} />;
       case 'food':
         return <Utensils size={36} color="#000000" strokeWidth={2.6} />;
       case 'locations':
         return <MapPin size={36} color="#000000" strokeWidth={2.6} />;
+      case 'countries':
+        return <Globe size={36} color="#000000" strokeWidth={2.6} />;
+      case 'portugal':
+        return <Flag size={36} color="#000000" strokeWidth={2.6} />;
+      case 'brands':
+        return <ShoppingBag size={36} color="#000000" strokeWidth={2.6} />;
+      case 'gaming':
+        return <Gamepad2 size={36} color="#000000" strokeWidth={2.6} />;
+      case 'anime':
+        return <Tv size={36} color="#000000" strokeWidth={2.6} />;
       case 'professions':
         return <Briefcase size={36} color="#000000" strokeWidth={2.6} />;
       case 'transportation':
@@ -53,12 +71,10 @@ export const CategoryCard: React.FC<CategoryCardProps> = React.memo(({
         return <Smartphone size={36} color="#000000" strokeWidth={2.6} />;
       case 'nature':
         return <Sun size={36} color="#000000" strokeWidth={2.6} />;
-      case 'technology':
-        return <Gamepad2 size={36} color="#000000" strokeWidth={2.6} />;
       case 'music':
         return <Music size={36} color="#000000" strokeWidth={2.6} />;
       default:
-        return <PawPrint size={36} color="#000000" strokeWidth={2.6} />;
+        return <Sparkles size={36} color="#000000" strokeWidth={2.6} />;
     }
   };
 

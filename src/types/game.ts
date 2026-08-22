@@ -49,12 +49,14 @@ export interface WordItem {
   pt: {
     word: string;
     undercover?: string;
-    clue: string;
+    clue?: string;
+    clues?: string[];
   };
   en: {
     word: string;
     undercover?: string;
-    clue: string;
+    clue?: string;
+    clues?: string[];
   };
 }
 

@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { GameScreen, GameSettings, Language, Player, WordItem, Category, PlayerScore } from '../types/game';
 import { CATEGORIES_DATA } from '../data/categories';
-import { triggerVictoryHaptic } from '../utils/haptics';
+import { triggerVictoryHaptic, setHapticsEnabled } from '../utils/haptics';
 
 interface GameState {
   // Navigation & Screen Flow
@@ -256,12 +256,16 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   toggleHaptics: (val) => {
-    set((state) => ({
-      settings: {
-        ...state.settings,
-        hapticsEnabled: val !== undefined ? val : !state.settings.hapticsEnabled
-      }
-    }));
+    set((state) => {
+      const nextVal = val !== undefined ? val : !state.settings.hapticsEnabled;
+      setHapticsEnabled(nextVal);
+      return {
+        settings: {
+          ...state.settings,
+          hapticsEnabled: nextVal,
+        },
+      };
+    });
   },
 
   setTimerDuration: (dur) => {
@@ -352,6 +356,17 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const imposterIndices = new Set(playerIndices.slice(0, settings.imposterCount));
     
+    const getChosenClue = (langObj: { clue?: string; clues?: string[] }): string | undefined => {
+      if (langObj.clues && langObj.clues.length > 0) {
+        return langObj.clues[Math.floor(Math.random() * langObj.clues.length)];
+      }
+      return langObj.clue;
+    };
+
+    const ptClue = getChosenClue(randomWord.pt);
+    const enClue = getChosenClue(randomWord.en);
+    const selectedClue = settings.language === 'pt-PT' ? ptClue : enClue;
+
     // Assign roles
     const assignedPlayers: Player[] = players.map((p, idx) => {
       const isImposter = imposterIndices.has(idx);
@@ -361,7 +376,7 @@ export const useGameStore = create<GameState>((set, get) => ({
             ...p,
             role: 'UNDERCOVER',
             secretWord: settings.language === 'pt-PT' ? randomWord.pt.undercover : randomWord.en.undercover,
-            clue: settings.language === 'pt-PT' ? randomWord.pt.clue : randomWord.en.clue,
+            clue: selectedClue,
             isEliminated: false,
           };
         } else {
@@ -369,9 +384,7 @@ export const useGameStore = create<GameState>((set, get) => ({
             ...p,
             role: 'IMPOSTER',
             secretWord: undefined,
-            clue: settings.cluesEnabled
-              ? (settings.language === 'pt-PT' ? randomWord.pt.clue : randomWord.en.clue)
-              : undefined,
+            clue: settings.cluesEnabled ? selectedClue : undefined,
             isEliminated: false,
           };
         }
@@ -380,7 +393,7 @@ export const useGameStore = create<GameState>((set, get) => ({
           ...p,
           role: 'CIVILIAN',
           secretWord: settings.language === 'pt-PT' ? randomWord.pt.word : randomWord.en.word,
-          clue: settings.language === 'pt-PT' ? randomWord.pt.clue : randomWord.en.clue,
+          clue: selectedClue,
           isEliminated: false,
         };
       }

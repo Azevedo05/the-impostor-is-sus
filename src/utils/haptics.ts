@@ -1,24 +1,25 @@
 import * as Haptics from 'expo-haptics';
-import { useGameStore } from '../store/useGameStore';
 
 /**
  * Haptic feedback utility
- * Only triggers if hapticsEnabled is true in game settings.
+ * Independent module without circular dependencies to useGameStore.
  */
 
-const isHapticsEnabled = (): boolean => {
-  try {
-    return useGameStore.getState().settings.hapticsEnabled ?? true;
-  } catch {
-    return true;
-  }
+let hapticsEnabledState = true;
+
+export const setHapticsEnabled = (enabled: boolean) => {
+  hapticsEnabledState = enabled;
+};
+
+export const isHapticsEnabled = (): boolean => {
+  return hapticsEnabledState;
 };
 
 /**
  * Triggered on primary action buttons (Play, Continue, Pass, Confirm, Done)
  */
 export const triggerPrimaryButtonHaptic = async () => {
-  if (!isHapticsEnabled()) return;
+  if (!hapticsEnabledState) return;
   try {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
   } catch {}
@@ -28,7 +29,7 @@ export const triggerPrimaryButtonHaptic = async () => {
  * Triggered when holding to reveal secret word
  */
 export const triggerCardRevealHaptic = async () => {
-  if (!isHapticsEnabled()) return;
+  if (!hapticsEnabledState) return;
   try {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
   } catch {}
@@ -38,7 +39,7 @@ export const triggerCardRevealHaptic = async () => {
  * Triggered when discussion timer reaches 0
  */
 export const triggerTimerFinishedHaptic = async () => {
-  if (!isHapticsEnabled()) return;
+  if (!hapticsEnabledState) return;
   try {
     await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
   } catch {}
@@ -48,7 +49,7 @@ export const triggerTimerFinishedHaptic = async () => {
  * Triggered on game over / winner reveal
  */
 export const triggerVictoryHaptic = async () => {
-  if (!isHapticsEnabled()) return;
+  if (!hapticsEnabledState) return;
   try {
     await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   } catch {}
