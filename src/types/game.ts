@@ -64,7 +64,6 @@ export interface Category {
   id: string;
   color: string;
   iconName: string;
-  isCustom?: boolean;
   pt: {
     name: string;
   };

@@ -56,7 +56,7 @@ O jogo foi desenhado para ser jogado presencialmente por **3 a 20+ jogadores**, 
   ├── Adicionar / Remover / Reordenar Jogadores
   ├── Número de Impostores (Automático ou Manual)
   ├── Ativar / Desativar Infiltrado & Pistas
-  └── Selecionar Categorias (Oficiais ou Personalizadas)
+  └── Selecionar Categorias
        │
        ▼
 [ Pass & Play (Revelação de Papéis) ]
@@ -85,7 +85,6 @@ O jogo foi desenhado para ser jogado presencialmente por **3 a 20+ jogadores**, 
 * 📴 **100% Offline & Gratuito:** Zero necessidade de internet, carregamentos instantâneos e sem custos de servidores/APIs.
 * 📳 **Feedback Háptico Suave:** Vibração háptica tátil ao carregar em botões, alternar opções, revelar cartas e nas contagens decrescentes.
 * 🏆 **Placar da Sessão Persistente (Scoreboard):** Registo das vitórias de cada jogador como Civil ou Impostor ao longo de todas as partidas da noite.
-* 🎨 **Temas & Categorias Personalizadas:** Ferramenta integrada para os jogadores criarem os seus próprios temas com palavras e pistas personalizadas.
 * 🔄 **Reordenação de Jogadores:** Possibilidade de alterar a ordem física dos jogadores na roda antes do jogo começar.
 * ⏱️ **Gestão de Rondas e Temporizador:** Modos de 1 min, 3 min, 5 min ou Sem Limite de Tempo, com sinal sonoro e visual nos últimos segundos.
 * 🎭 **Estética Neobrutalista Premium:** Cores contrastantes (amarelo, ciano, vermelho, lilás), sombras sólidas 3D pretas, botões com efeito de pressão elástico (*BouncyButton*) e tipografia arrojada.

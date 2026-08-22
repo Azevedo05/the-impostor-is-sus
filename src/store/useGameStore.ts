@@ -14,7 +14,6 @@ interface GameState {
   language: Language;
   players: Player[];
   settings: GameSettings;
-  customCategories: Category[];
   
   // Scoreboard
   playerScores: { [name: string]: PlayerScore };
@@ -37,7 +36,6 @@ interface GameState {
   setScreen: (screen: GameScreen) => void;
   setActiveModal: (modal: 'NONE' | 'HOW_TO_PLAY' | 'SETTINGS') => void;
   setScoreboardOpen: (open: boolean) => void;
-  setCreateThemeOpen: (open: boolean) => void;
   addPlayer: (name?: string) => string;
   updatePlayerName: (id: string, name: string) => void;
   removePlayer: (id: string) => void;
@@ -54,10 +52,6 @@ interface GameState {
   setTimerDuration: (dur: GameSettings['timerDuration']) => void;
   toggleCategory: (categoryId: string) => void;
   selectAllCategories: () => void;
-  
-  // Custom Categories
-  addCustomCategory: (cat: Category) => void;
-  deleteCustomCategory: (id: string) => void;
 
   // Scoreboard Actions
   resetScoreboard: () => void;
@@ -100,7 +94,6 @@ export const useGameStore = create<GameState>((set, get) => ({
     selectedCategories: [],
   },
 
-  customCategories: [],
   playerScores: {},
   totalGamesPlayed: 0,
 
@@ -125,7 +118,6 @@ export const useGameStore = create<GameState>((set, get) => ({
   setScreen: (screen) => set({ currentScreen: screen }),
   setActiveModal: (modal) => set({ activeModal: modal }),
   setScoreboardOpen: (open) => set({ isScoreboardOpen: open }),
-  setCreateThemeOpen: (open) => set({ isCreateThemeOpen: open }),
 
   addPlayer: (name) => {
     const defaultPrefix = get().language === 'pt-PT' ? 'Jogador' : 'Player';
@@ -291,35 +283,14 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   selectAllCategories: () => {
     set((state) => {
-      const allAvailable = [...CATEGORIES_DATA, ...state.customCategories];
-      const isAllSelected = state.settings.selectedCategories.length === allAvailable.length;
+      const isAllSelected = state.settings.selectedCategories.length === CATEGORIES_DATA.length;
       return {
         settings: {
           ...state.settings,
-          selectedCategories: isAllSelected ? [] : allAvailable.map((c) => c.id),
+          selectedCategories: isAllSelected ? [] : CATEGORIES_DATA.map((c) => c.id),
         },
       };
     });
-  },
-
-  addCustomCategory: (cat) => {
-    set((state) => ({
-      customCategories: [...state.customCategories, cat],
-      settings: {
-        ...state.settings,
-        selectedCategories: [...state.settings.selectedCategories, cat.id]
-      }
-    }));
-  },
-
-  deleteCustomCategory: (id) => {
-    set((state) => ({
-      customCategories: state.customCategories.filter((c) => c.id !== id),
-      settings: {
-        ...state.settings,
-        selectedCategories: state.settings.selectedCategories.filter((cId) => cId !== id)
-      }
-    }));
   },
 
   resetScoreboard: () => {
@@ -330,19 +301,18 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   startGameRoles: () => {
-    const { players, settings, customCategories } = get();
+    const { players, settings } = get();
     if (players.length < 3) return false;
 
-    const allCategories = [...CATEGORIES_DATA, ...customCategories];
     if (settings.selectedCategories.length === 0) return false;
 
     // Pick random category from selected list
-    const activeCats = allCategories.filter((c) =>
+    const activeCats = CATEGORIES_DATA.filter((c) =>
       settings.selectedCategories.includes(c.id)
     );
     const chosenCat = activeCats.length > 0
       ? activeCats[Math.floor(Math.random() * activeCats.length)]
-      : allCategories[0];
+      : CATEGORIES_DATA[0];
 
     // Pick random word
     const randomWord = chosenCat.words[Math.floor(Math.random() * chosenCat.words.length)];
