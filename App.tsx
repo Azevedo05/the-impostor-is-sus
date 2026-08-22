@@ -1,9 +1,11 @@
 import 'react-native-gesture-handler';
-import React from 'react';
-import { StyleSheet, StatusBar } from 'react-native';
+import React, { useEffect } from 'react';
+import { StyleSheet, StatusBar, Alert } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import * as Updates from 'expo-updates';
 import { useGameStore } from './src/store/useGameStore';
+import { t } from './src/i18n';
 import { MainMenuScreen } from './src/screens/MainMenuScreen';
 import { GameSetupScreen } from './src/screens/GameSetupScreen';
 import { ReorderPlayersScreen } from './src/screens/ReorderPlayersScreen';
@@ -19,7 +21,39 @@ import { ScoreboardModal } from './src/components/game/ScoreboardModal';
 import { COLORS } from './src/constants/colors';
 
 export default function App() {
-  const { currentScreen } = useGameStore();
+  const { currentScreen, language } = useGameStore();
+
+  useEffect(() => {
+    async function checkAppUpdates() {
+      if (__DEV__) return;
+      try {
+        const update = await Updates.checkForUpdateAsync();
+        if (update.isAvailable) {
+          await Updates.fetchUpdateAsync();
+          Alert.alert(
+            t(language, 'updateAvailableTitle'),
+            t(language, 'updateAvailableMsg'),
+            [
+              {
+                text: t(language, 'updateLaterBtn'),
+                style: 'cancel',
+              },
+              {
+                text: t(language, 'updateNowBtn'),
+                onPress: async () => {
+                  await Updates.reloadAsync();
+                },
+              },
+            ]
+          );
+        }
+      } catch (e) {
+        // Offline or connection timeout - continue smoothly
+      }
+    }
+
+    checkAppUpdates();
+  }, [language]);
 
   const renderScreen = () => {
     switch (currentScreen) {

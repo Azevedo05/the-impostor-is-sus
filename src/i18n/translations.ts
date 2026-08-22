@@ -141,18 +141,11 @@ export const ptPT = {
   roleImposter: "Impostor",
   roleUndercover: "Infiltrado",
 
-  // Custom Categories
-  customThemesTitle: "Criar Tema",
-  createThemeBtn: "Criar Tema",
-  customThemeBadge: "Criado por Ti",
-  themeNamePlaceholder: "Nome do Tema (ex: Amigos, Séries)",
-  wordsSectionTitle: "Palavras Secretas",
-  addWordBtn: "Adicionar Palavra",
-  wordPlaceholder: "Palavra Secreta",
-  cluePlaceholder: "Pista (Opcional)",
-  minWordsRequired: "Adiciona pelo menos 3 palavras para guardar o tema!",
-  fillThemeNameError: "Por favor insere o nome do tema!",
-  deleteThemeConfirm: "Tens a certeza que queres eliminar este tema?",
+  // App Updates
+  updateAvailableTitle: "Nova Atualização Disponível",
+  updateAvailableMsg: "Existe uma nova versão da aplicação com melhorias. Queres atualizar e recarregar agora?",
+  updateNowBtn: "Atualizar Agora",
+  updateLaterBtn: "Mais Tarde",
 };
 
 export const enUS = {
@@ -298,16 +291,9 @@ export const enUS = {
   roleImposter: "Imposter",
   roleUndercover: "Undercover",
 
-  // Custom Categories
-  customThemesTitle: "Create Theme",
-  createThemeBtn: "Create Theme",
-  customThemeBadge: "Custom",
-  themeNamePlaceholder: "Theme Name (e.g. Friends, Movies)",
-  wordsSectionTitle: "Secret Words",
-  addWordBtn: "Add Word",
-  wordPlaceholder: "Secret Word",
-  cluePlaceholder: "Clue (Optional)",
-  minWordsRequired: "Add at least 3 words to save this theme!",
-  fillThemeNameError: "Please enter a theme name!",
-  deleteThemeConfirm: "Are you sure you want to delete this custom theme?",
+  // App Updates
+  updateAvailableTitle: "New Update Available",
+  updateAvailableMsg: "A new version of the app is available with improvements. Would you like to update and reload now?",
+  updateNowBtn: "Update Now",
+  updateLaterBtn: "Later",
 };
